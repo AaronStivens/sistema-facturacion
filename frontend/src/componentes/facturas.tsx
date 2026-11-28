@@ -1,37 +1,108 @@
+
 import { useEffect, useState } from "react";
 import axios from "axios";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
+
 import {
     obtenerFacturas,
     eliminarFactura,
-    type IFactura
-} from "../servicios/facturas";
+    obtenerPdfFactura,
+    type IFactura,
+    type IFiltroFacturas
+} from "../servicios/facturas"
+
 import "../estilos/facturas.css"
-import ModalNuevaFactura from "../componentes/crear-factura"
+import ModalNuevaFactura from "../componentes/crear-factura";
 
 function Facturas() {
     const [facturas, setFacturas] = useState<IFactura[]>([]);
-    const [busqueda, setBusqueda] = useState("");
+    const [paginaActual, setPaginaActual] = useState(1);
+    const facturasPorPagina = 5;
+    const [rangoFechas, setRangoFechas] = useState<[Date | null, Date | null]>([null, null]);
 
     const [cargando, setCargando] = useState(true);
     const [procesando, setProcesando] = useState(false);
 
-    const [facturaEliminar, setFacturaEliminar] = useState<IFactura | null>(null);
+    const [facturaEliminar, setFacturaEliminar] =
+        useState<IFactura | null>(null);
+
     const [mostrarFormulario, setMostrarFormulario] = useState(false);
 
     const [mensaje, setMensaje] = useState("");
-    const [tipoMensaje, setTipoMensaje] = useState<"exito" | "error">("exito");
+    const [tipoMensaje, setTipoMensaje] =
+        useState<"exito" | "error">("exito");
 
-    async function cargarFacturas() {
+    // Convertir fecha inicial al inicio del día en Honduras (UTC-6)
+    function convertirFechaInicio(fecha: Date): string {
+        return new Date(
+            Date.UTC(
+                fecha.getFullYear(),
+                fecha.getMonth(),
+                fecha.getDate(),
+                6, 0, 0, 0
+            )
+        ).toISOString();
+    }
+    // Convertir fecha final al final del día en Honduras (UTC-6)
+    function convertirFechaFinal(fecha: Date): string {
+        return new Date(
+            Date.UTC(
+                fecha.getFullYear(),
+                fecha.getMonth(),
+                fecha.getDate() + 1,
+                5, 59, 59, 999
+            )
+        ).toISOString();
+    }
+
+    async function abrirPdfFactura(idFactura: number) {
+    const ventana = window.open("", "_blank");
+
+    try {
+        const pdf = await obtenerPdfFactura(idFactura, "carta");
+
+        const url = URL.createObjectURL(pdf);
+
+        if (ventana) {
+            ventana.location.href = url;
+        } else {
+            URL.revokeObjectURL(url);
+            setMensaje("No se pudo abrir el PDF. Permite las ventanas emergentes.");
+            setTipoMensaje("error");
+            return;
+        }
+
+        setTimeout(() => {
+            URL.revokeObjectURL(url);
+        }, 60000);
+
+    } catch (error) {        
+        ventana?.close();
+
+        setMensaje(obtenerMensajeError(error,"Error al generar PDF de factura"));
+        setTipoMensaje("error");
+    }
+}
+
+    // Cargar facturas con filtros opcionales
+    async function cargarFacturas(
+        filtros: IFiltroFacturas = {}
+    ) {
         try {
             setCargando(true);
 
-            const datos = await obtenerFacturas();
+            const datos = await obtenerFacturas(filtros);
+
             setFacturas(datos);
         } catch (error) {
             console.error("Error al obtener facturas:", error);
 
             mostrarNotificacion(
-                obtenerMensajeError(error, "No se pudieron cargar las facturas."),
+                obtenerMensajeError(
+                    error,
+                    "No se pudieron cargar las facturas."
+                ),
                 "error"
             );
         } finally {
@@ -39,10 +110,37 @@ function Facturas() {
         }
     }
 
+    // Cargar todas las facturas al abrir la vista
     useEffect(() => {
         cargarFacturas();
     }, []);
 
+    // Seleccionar o limpiar el rango de fechas
+    async function cambiarRangoFechas(
+        fechas: [Date | null, Date | null]
+    ) {
+        setPaginaActual(1);
+        setRangoFechas(fechas);
+
+        const [inicio, final] = fechas;
+
+        // Consultar cuando las dos fechas estén seleccionadas
+        if (inicio && final) {
+            await cargarFacturas({
+                fechainicio: convertirFechaInicio(inicio),
+                fechafinal: convertirFechaFinal(final)
+            });
+
+            return;
+        }
+
+        // Consultar todas las facturas al limpiar el calendario
+        if (!inicio && !final) {
+            await cargarFacturas();
+        }
+    }
+
+    // Mostrar notificaciones
     function mostrarNotificacion(
         texto: string,
         tipo: "exito" | "error"
@@ -55,6 +153,7 @@ function Facturas() {
         }, 3500);
     }
 
+    // Obtener mensaje de error del backend
     function obtenerMensajeError(
         error: unknown,
         mensajePredeterminado: string
@@ -70,27 +169,43 @@ function Facturas() {
         return mensajePredeterminado;
     }
 
+    // Anular o eliminar factura
     async function borrarFactura() {
         if (facturaEliminar === null) return;
 
         try {
             setProcesando(true);
 
-            await eliminarFactura(facturaEliminar.id_venta);
+            const respuesta = await eliminarFactura(
+                facturaEliminar.id_venta
+            );
 
             setFacturaEliminar(null);
 
             mostrarNotificacion(
-                "¡Factura eliminada con éxito!",
+                respuesta?.mensaje || "¡Factura eliminada con éxito!",
                 "exito"
             );
 
-            await cargarFacturas();
+            // Recargar respetando el rango seleccionado
+            const [inicio, final] = rangoFechas;
+
+            if (inicio && final) {
+                await cargarFacturas({
+                    fechainicio: convertirFechaInicio(inicio),
+                    fechafinal: convertirFechaFinal(final)
+                });
+            } else {
+                await cargarFacturas();
+            }
         } catch (error) {
             console.error("Error al anular factura:", error);
 
             mostrarNotificacion(
-                obtenerMensajeError(error, "No se pudo anular la factura."),
+                obtenerMensajeError(
+                    error,
+                    "No se pudo anular la factura."
+                ),
                 "error"
             );
         } finally {
@@ -98,6 +213,7 @@ function Facturas() {
         }
     }
 
+    // Formatear fecha
     function formatearFecha(fecha: string) {
         return new Date(fecha).toLocaleDateString("es-HN", {
             timeZone: "America/Tegucigalpa",
@@ -107,6 +223,7 @@ function Facturas() {
         });
     }
 
+    // Formatear moneda
     function formatearMoneda(valor: number) {
         return new Intl.NumberFormat("es-HN", {
             style: "currency",
@@ -114,25 +231,21 @@ function Facturas() {
         }).format(valor);
     }
 
-    const facturasFiltradas = facturas.filter(factura => {
-        const termino = busqueda.toLowerCase().trim();
-
-        return (
-            factura.numero_factura.toLowerCase().includes(termino) ||
-            (factura.cliente_json?.nombre || "Consumidor final")
-                .toLowerCase()
-                .includes(termino) ||
-            factura.metodo_pago.toLowerCase().includes(termino) ||
-            factura.estado.toLowerCase().includes(termino)
-        );
-    });
+    const totalPaginas = Math.ceil(facturas.length / facturasPorPagina);
+    const indiceInicial = (paginaActual - 1) * facturasPorPagina;
+    const facturasPaginadas = facturas.slice(
+        indiceInicial,
+        indiceInicial + facturasPorPagina
+    );
 
     return (
         <div className="facturas">
+
+            {/* Encabezado */}
             <div className="facturas-encabezado">
                 <div>
                     <h3>Facturas</h3>
-                    <p>Consulta y administra las facturas registradas.</p>
+                    <p>Crea y consulta tus facturas</p>
                 </div>
 
                 <button
@@ -143,6 +256,7 @@ function Facturas() {
                 </button>
             </div>
 
+            {/* Notificaciones */}
             {mensaje && (
                 <div
                     className={`factura-notificacion ${tipoMensaje}`}
@@ -164,15 +278,31 @@ function Facturas() {
                 </div>
             )}
 
+            {/* Filtro por rango de fechas */}
             <div className="facturas-filtros">
-                <input
-                    type="text"
-                    value={busqueda}
-                    onChange={e => setBusqueda(e.target.value)}
-                    placeholder="Buscar por factura, cliente, método de pago o estado..."
+                <label htmlFor="filtro-fechas">
+                    Filtrar por fecha
+                </label>
+
+                <DatePicker
+                    id="filtro-fechas"
+                    selectsRange
+                    startDate={rangoFechas[0]}
+                    endDate={rangoFechas[1]}
+                    onChange={(fechas) =>
+                        cambiarRangoFechas(fechas)
+                    }
+                    dateFormat="dd/MM/yyyy"
+                    placeholderText="Seleccionar rango de fechas"
+                    isClearable
+                    monthsShown={1}
+                    className="facturas-filtro-fechas"
+                    maxDate={new Date()}
+                    showPopperArrow={false}
                 />
             </div>
 
+            {/* Tabla de facturas */}
             <div className="facturas-tabla-contenedor">
                 <table className="facturas-tabla">
                     <thead>
@@ -190,36 +320,47 @@ function Facturas() {
                     <tbody>
                         {cargando ? (
                             <tr>
-                                <td colSpan={7} className="facturas-vacias">
+                                <td
+                                    colSpan={7}
+                                    className="facturas-vacias"
+                                >
                                     Cargando facturas...
                                 </td>
                             </tr>
-                        ) : facturasFiltradas.length === 0 ? (
+                        ) : facturas.length === 0 ? (
                             <tr>
-                                <td colSpan={7} className="facturas-vacias">
-                                    {busqueda
-                                        ? "No se encontraron facturas con esa búsqueda."
+                                <td
+                                    colSpan={7}
+                                    className="facturas-vacias"
+                                >
+                                    {rangoFechas[0] && rangoFechas[1]
+                                        ? "No se encontraron facturas en este rango de fechas."
                                         : "No hay facturas registradas."}
                                 </td>
                             </tr>
                         ) : (
-                            facturasFiltradas.map(factura => (
+                            facturasPaginadas.map((factura) => (
                                 <tr key={factura.id_venta}>
                                     <td className="factura-numero">
                                         {factura.numero_factura}
                                     </td>
 
                                     <td>
-                                        {factura.cliente_json?.nombre || "Consumidor final"}
+                                        {factura.cliente_json?.nombre ||
+                                            "Consumidor final"}
                                     </td>
 
-                                    <td>{formatearFecha(factura.fecha)}</td>
+                                    <td>
+                                        {formatearFecha(factura.fecha)}
+                                    </td>
 
                                     <td className="factura-total">
                                         {formatearMoneda(factura.total)}
                                     </td>
 
-                                    <td>{factura.metodo_pago}</td>
+                                    <td>
+                                        {factura.metodo_pago}
+                                    </td>
 
                                     <td>
                                         <span
@@ -232,11 +373,8 @@ function Facturas() {
                                     </td>
 
                                     <td>
-                                       <div className="facturas-acciones">
-                                            <button
-                                                className="btn-ver-pdf"
-                                                onClick={() => {}}
-                                            >
+                                        <div className="facturas-acciones">
+                                           <button className="btn-ver-pdf" onClick={() => abrirPdfFactura(factura.id_venta)}>
                                                 Ver PDF
                                             </button>
 
@@ -246,7 +384,9 @@ function Facturas() {
                                                     setMensaje("");
                                                     setFacturaEliminar(factura);
                                                 }}
-                                                disabled={factura.estado === "anulada"}
+                                                disabled={
+                                                    factura.estado === "anulada"
+                                                }
                                                 title={
                                                     factura.estado === "anulada"
                                                         ? "Esta factura ya está anulada"
@@ -264,30 +404,48 @@ function Facturas() {
                 </table>
             </div>
 
-            {/* Modal de nueva factura: construiremos el formulario en el siguiente paso */}
-         {mostrarFormulario && (
-                <ModalNuevaFactura
-                    onCerrar={() => setMostrarFormulario(false)}
-                    onFacturaCreada={async (mensaje) => {
-                        setMostrarFormulario(false);
-                        await cargarFacturas();
-                        mostrarNotificacion(mensaje, "exito");
-                    }}
-                />
-            )}
+                        {/* Modal de nueva factura */}
+                {mostrarFormulario && (
+                    <ModalNuevaFactura
+                        onCerrar={() => setMostrarFormulario(false)}
+                        onFacturaCreada={async (idFactura, mensaje) => {
+                            setMostrarFormulario(false);
 
-            {/* Modal para confirmar eliminación */}
+                            // Actualizar conservando el rango seleccionado
+                            const [inicio, final] = rangoFechas;
+
+                            if (inicio && final) {
+                                await cargarFacturas({
+                                    fechainicio: convertirFechaInicio(inicio),
+                                    fechafinal: convertirFechaFinal(final)
+                                });
+                            } else {
+                                await cargarFacturas();
+                            }
+
+                            mostrarNotificacion(mensaje, "exito");
+
+                            // Abrir PDF de la factura recién creada
+                            await abrirPdfFactura(idFactura);
+                        }}
+                    />
+                )}
+            {/* Modal de confirmación */}
             {facturaEliminar !== null && (
                 <div className="factura-modal-fondo">
                     <div className="factura-modal-contenido factura-modal-confirmacion">
-                        <div className="factura-modal-icono-eliminar">!</div>
+                        <div className="factura-modal-icono-eliminar">
+                            !
+                        </div>
 
-                        <h3>Anular factura?</h3>
+                        <h3>¿Anular factura?</h3>
 
                         <p>
                             ¿Estás seguro de que deseas anular la factura{" "}
-                            <strong>{facturaEliminar.numero_factura}</strong>?
-                            Esta acción no se puede deshacer.
+                            <strong>
+                                {facturaEliminar.numero_factura}
+                            </strong>
+                            ? Esta acción no se puede deshacer.
                         </p>
 
                         <div className="factura-modal-acciones">
@@ -304,12 +462,39 @@ function Facturas() {
                                 onClick={borrarFactura}
                                 disabled={procesando}
                             >
-                                {procesando ? "Eliminando..." : "Sí, eliminar"}
+                                {procesando
+                                    ? "Procesando..."
+                                    : "Sí, anular"}
                             </button>
                         </div>
                     </div>
                 </div>
             )}
+
+            {totalPaginas > 1 && (
+                <div className="facturas-paginacion">
+                    <button
+                        type="button"
+                        onClick={() => setPaginaActual(paginaActual - 1)}
+                        disabled={paginaActual === 1}
+                    >
+                        Anterior
+                    </button>
+
+                    <span>
+                        Página {paginaActual} de {totalPaginas}
+                    </span>
+
+                    <button
+                        type="button"
+                        onClick={() => setPaginaActual(paginaActual + 1)}
+                        disabled={paginaActual === totalPaginas}
+                    >
+                        Siguiente
+                    </button>
+                </div>
+            )}
+
         </div>
     );
 }

@@ -10,5 +10,6 @@ export async function crearFacturaController(
 
   res.status(CrearFactura.status).json({
       mensaje: CrearFactura.message,
+      datos: CrearFactura.Datos
     });
 }

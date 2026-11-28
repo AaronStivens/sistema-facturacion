@@ -20,6 +20,7 @@ export async function obtenerFacturas(
         }
       })
       .select("*")
+      .orderBy("id_venta","desc")
       .first();
 
     if (factura) {
@@ -43,7 +44,8 @@ export async function obtenerFacturas(
         builder.andWhere("fecha", "<=", body.fechafinal);
       }
     })
-    .select("*");
+    .select("*")
+    .orderBy("id_venta","desc")
 
   facturas.forEach((factura) => {
     factura.descuento = new Decimal(factura.descuento ?? 0).toNumber();
