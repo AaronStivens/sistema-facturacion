@@ -173,3 +173,35 @@
   cursor: not-allowed;
   opacity: 0.65;
 }
+.productos-paginacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 12px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.productos-paginacion button {
+    padding: 8px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: white;
+    color: #334155;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.productos-paginacion button:hover:not(:disabled) {
+    background: #f1f5f9;
+}
+
+.productos-paginacion button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.productos-paginacion span {
+    color: #64748b;
+    font-size: 13px;
+}

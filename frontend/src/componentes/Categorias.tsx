@@ -24,6 +24,8 @@ function Categorias() {
 
   const [mensaje, setMensaje] = useState("");
   const [tipoMensaje, setTipoMensaje] = useState<"exito" | "error">("exito");
+  const [paginaActual, setPaginaActual] = useState(1);
+  const categoriasPorPagina = 5;
 
   async function cargarCategorias() {
     try {
@@ -73,6 +75,7 @@ function Categorias() {
     } finally {
       setProcesando(false);
     }
+    setPaginaActual(1);
   }
 
   async function borrarCategoria() {
@@ -98,6 +101,7 @@ function Categorias() {
     } finally {
       setProcesando(false);
     }
+    setPaginaActual(1);
   }
 
   function mostrarNotificacion(texto: string, tipo: "exito" | "error") {
@@ -116,6 +120,15 @@ function Categorias() {
 
     return mensajePredeterminado;
   }
+
+  const totalPaginas = Math.ceil(categorias.length / categoriasPorPagina);
+
+  const indiceInicial = (paginaActual - 1) * categoriasPorPagina;
+
+  const categoriasPaginadas = categorias.slice(
+    indiceInicial,
+    indiceInicial + categoriasPorPagina,
+  );
 
   return (
     <div className="categorias">
@@ -182,7 +195,7 @@ function Categorias() {
                 </td>
               </tr>
             ) : (
-              categorias.map((categoria) => (
+              categoriasPaginadas.map((categoria) => (
                 <tr key={categoria.id_categoria}>
                   <td>{categoria.id_categoria}</td>
                   <td>{categoria.nombre}</td>
@@ -294,6 +307,27 @@ function Categorias() {
               </button>
             </div>
           </div>
+        </div>
+      )}
+      {totalPaginas > 1 && (
+        <div className="categorias-paginacion">
+          <button
+            onClick={() => setPaginaActual((pagina) => pagina - 1)}
+            disabled={paginaActual === 1}
+          >
+            Anterior
+          </button>
+
+          <span>
+            Página {paginaActual} de {totalPaginas}
+          </span>
+
+          <button
+            onClick={() => setPaginaActual((pagina) => pagina + 1)}
+            disabled={paginaActual === totalPaginas}
+          >
+            Siguiente
+          </button>
         </div>
       )}
     </div>
