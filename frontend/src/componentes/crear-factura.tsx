@@ -8,7 +8,10 @@ import { Decimal } from "decimal.js";
 
 interface Props {
   onCerrar: () => void;
-  onFacturaCreada: (mensaje: string) => void | Promise<void>;
+  onFacturaCreada: (
+    idFactura: number,
+    mensaje: string
+  ) => void | Promise<void>;
 }
 
 interface IDetalle {
@@ -228,10 +231,15 @@ function ModalNuevaFactura({ onCerrar, onFacturaCreada }: Props) {
         Descuento: porcentajeDescuento.toNumber(),
         Impuesto: porcentajeImpuesto.dividedBy(100).toNumber(),
         id_cliente: clienteSeleccionado ? Number(clienteSeleccionado) : null,
-        productos: productosFactura,
+        productos: productosFactura,        
       });
+      
+      const idFactura = Number(respuesta.datos);      
 
-      await onFacturaCreada(respuesta?.mensaje || "¡Factura creada con éxito!");
+        await onFacturaCreada(
+          idFactura,
+          respuesta?.mensaje || "¡Factura creada con éxito!"
+        );
     } catch (error) {
       console.error("Error al crear factura:", error);
 

@@ -29,6 +29,13 @@ export interface IFactura {
     estado: "completada" | "anulada";
 }
 
+// Filtros para obtener facturas
+export interface IFiltroFacturas {
+    fechainicio?: string | null;
+    fechafinal?: string | null;
+    idFactura?: number | null;
+}
+
 export interface ICrearFactura {
     id_usuario: number;
     metodo_pago: "Efectivo" | "Debito" | "Deposito";
@@ -46,8 +53,8 @@ export async function crearFactura(datos: ICrearFactura) {
 
 // Obtener una factura
 export async function obtenerFactura(id: number) {
-    const respuesta = await api.get("/facturas/obtener", {
-        params: { idFactura: id }
+    const respuesta = await api.post("/facturas/obtener", {
+        idFactura: id
     });
 
     return respuesta.data.datos;
@@ -62,8 +69,25 @@ export async function eliminarFactura(id: number) {
     return respuesta.data;
 }
 
-// Obtener todas las facturas
-export async function obtenerFacturas(): Promise<IFactura[]> {
-    const respuesta = await api.get("/facturas/obtener");
+export async function obtenerFacturas(
+    filtros: IFiltroFacturas = {}
+): Promise<IFactura[]> {
+    const respuesta = await api.post("/facturas/obtener", filtros);
     return respuesta.data.datos;
+}
+
+// Obtener PDF de una factura
+export async function obtenerPdfFactura(
+    idFactura: number,
+    formato: string = "carta"
+): Promise<Blob> {
+    const respuesta = await api.get(
+        `/facturas/${idFactura}/pdf`,
+        {
+            params: { formato },
+            responseType: "blob"
+        }
+    );
+
+    return respuesta.data;
 }
