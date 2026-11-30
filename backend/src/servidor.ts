@@ -5,6 +5,7 @@ import swaggerUi from "swagger-ui-express";
 import documentacionSwagger from "./configuracion/swagger";
 import conexion from "../base-datos/conexion";
 import "reflect-metadata";
+import autenticacion from "./rutas/autenticacion.ruta"
 
 //Rutas
 import crearCategoriaRuta from "./rutas/crear-categoria.ruta";
@@ -84,6 +85,11 @@ app.use("/api/facturas", obtenerFacturas);
 app.use("/api/facturas", crearFactura);
 app.use("/api/facturas", anularFactura)
 app.use("/api/facturas", generarFacturaPDF)
+
+//---------------------------------------------------------------
+//Login
+//---------------------------------------------------------------
+app.use("/api/autenticacion", autenticacion);
 
 // Iniciar servidor
 app.listen(PUERTO, () => {
