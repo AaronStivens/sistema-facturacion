@@ -1,5 +1,7 @@
 import { Router } from "express";
 import { obtenerClienteController } from "../controladores/cliente/obtener-cliente.controller";
+import { autenticar } from "../../middleware/autenticador";
+import { autorizarRol } from "../../middleware/autorizarRol";
 
 const router = Router();
 
@@ -31,6 +33,6 @@ const router = Router();
  *         description: Error interno del servidor.
  */
 
-router.get("/obtener", obtenerClienteController);
+router.get("/obtener", autenticar,autorizarRol("administrador","vendedor"),obtenerClienteController);
 
 export default router;

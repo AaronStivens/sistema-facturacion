@@ -1,5 +1,7 @@
 import { Router } from "express";
 import { eliminarProductoController } from "../controladores/productos/eliminar-producto.controller";
+import { autenticar } from "../../middleware/autenticador";
+import { autorizarRol } from "../../middleware/autorizarRol";
 
 const router = Router();
 
@@ -30,6 +32,6 @@ const router = Router();
  *         description: Error interno del servidor.
  */
 
-router.delete("/eliminar", eliminarProductoController);
+router.delete("/eliminar", autenticar,autorizarRol("administrador"),eliminarProductoController);
 
 export default router;

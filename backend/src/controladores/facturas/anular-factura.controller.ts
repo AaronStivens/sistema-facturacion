@@ -2,11 +2,12 @@ import { Request, Response } from "express";
 import { anularFactura } from "../../servicios/facturas/anular-factura.service";
 
 export async function anularFacturaController(
-  req: Request<{}, {}, {}, { idFactura: number }>,
+  req: Request,
   res: Response,
 ) {
   try {
-    const anularfactura = await anularFactura(req.query.idFactura);
+    const idFactura = Number(req.query.idFactura)
+    const anularfactura = await anularFactura(idFactura);
 
     res.status(anularfactura.status).json({
       mensaje: anularfactura.message,

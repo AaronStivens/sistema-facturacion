@@ -1,5 +1,7 @@
 import { Router } from "express";
 import { editarClientecontroller } from "../controladores/cliente/editar-cliente.controller";
+import { autenticar } from "../../middleware/autenticador";
+import { autorizarRol } from "../../middleware/autorizarRol";
 
 const router = Router();
 
@@ -23,6 +25,6 @@ const router = Router();
  *       500:
  *         description: Error interno del servidor.
  */
-router.put("/editar", editarClientecontroller);
+router.put("/editar", autenticar,autorizarRol("administrador"), editarClientecontroller);
 
 export default router;

@@ -1,6 +1,8 @@
 
 import { Router } from "express";
 import { obtenerFacturasController } from "../controladores/facturas/obtener-facturas.controller";
+import { autenticar } from "../../middleware/autenticador";
+import { autorizarRol } from "../../middleware/autorizarRol";
 
 const router = Router();
 
@@ -30,6 +32,6 @@ const router = Router();
  */
 
 
-router.post("/obtener", obtenerFacturasController);
+router.post("/obtener", autenticar,autorizarRol("administrador","vendedor"),obtenerFacturasController);
 
 export default router;
