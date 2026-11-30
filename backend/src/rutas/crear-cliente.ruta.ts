@@ -1,6 +1,8 @@
 
 import { Router } from "express";
 import { crearClienteController } from "../controladores/cliente/crear-cliente.controller";
+import { autenticar } from "../../middleware/autenticador";
+import { autorizarRol } from "../../middleware/autorizarRol";
 
 const router = Router();
 
@@ -24,6 +26,6 @@ const router = Router();
  *       500:
  *         description: Error interno del servidor.
  */
-router.post("/crear", crearClienteController);
+router.post("/crear", autenticar, autorizarRol("administrador"),crearClienteController);
 
 export default router;

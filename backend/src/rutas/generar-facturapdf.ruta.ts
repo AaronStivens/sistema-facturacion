@@ -1,6 +1,8 @@
 
 import { Router } from "express";
 import { generarFacturaPDFControlador } from "../controladores/facturas/generar-pdf.controller";
+import { autenticar } from "../../middleware/autenticador";
+import { autorizarRol } from "../../middleware/autorizarRol";
 
 const router = Router();
 
@@ -47,6 +49,6 @@ const router = Router();
  *         description: Error interno del servidor.
  */
 
-router.get("/:idFactura/pdf", generarFacturaPDFControlador);
+router.get("/:idFactura/pdf", autenticar,autorizarRol("administrador","vendedor"),generarFacturaPDFControlador);
 
 export default router;

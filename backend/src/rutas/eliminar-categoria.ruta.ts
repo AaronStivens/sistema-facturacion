@@ -1,8 +1,9 @@
 import { Router } from "express";
 import { EliminarCategoriaControlador } from "../controladores/categoria/eliminar-categoria.controller";
+import { autenticar } from "../../middleware/autenticador";
+import { autorizarRol } from "../../middleware/autorizarRol";
 
 const router = Router();
-
 
 /**
  * @swagger
@@ -31,6 +32,11 @@ const router = Router();
  *         description: Error interno del servidor.
  */
 
-router.delete("/eliminar", EliminarCategoriaControlador);
+router.delete(
+  "/eliminar",
+  autenticar,
+  autorizarRol("administrador"),
+  EliminarCategoriaControlador,
+);
 
 export default router;

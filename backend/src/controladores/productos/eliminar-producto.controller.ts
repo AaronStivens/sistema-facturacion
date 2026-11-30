@@ -2,11 +2,12 @@ import { Request, Response } from "express";
 import { eliminarProducto } from "../../servicios/producto/eliminar-producto.service";
 
 export async function eliminarProductoController(
-  req: Request<{}, {}, {}, { idproducto: number }>,
+  req: Request,
   res: Response,
 ) {
   try {
-    const producto = await eliminarProducto(req.query.idproducto);
+    const idProducto = Number(req.query.idproducto)
+    const producto = await eliminarProducto(idProducto);
 
     res.status(producto.status).json({
       mensaje: producto.message,

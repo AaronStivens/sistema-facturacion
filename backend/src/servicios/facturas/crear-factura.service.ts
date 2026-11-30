@@ -89,7 +89,8 @@ export async function crearFactura(body: CrearFacturaDTO) {
 
     const InsertarDetalle = await conexion
       .from<IDetalle_ventas>("detalle_venta")
-      .insert(DetallesFactura);
+      .insert(DetallesFactura);      
+
         
     return {
       status: 200,

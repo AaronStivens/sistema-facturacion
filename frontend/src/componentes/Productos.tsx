@@ -12,10 +12,8 @@ import "../estilos/Productos.css";
 function Productos() {
   const [productos, setProductos] = useState<IProducto[]>([]);
   const [categorias, setCategorias] = useState<ICategoria[]>([]);
-
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
   const [productoEliminar, setProductoEliminar] = useState<number | null>(null);
-
   const [codigo, setCodigo] = useState("");
   const [id_categoria, setIdCategoria] = useState("");
   const [nombre, setNombre] = useState("");
@@ -23,12 +21,12 @@ function Productos() {
   const [precio, setPrecio] = useState("");
   const [costo, setCosto] = useState("");
   const [existencia, setExistencia] = useState("");
-
   const [cargando, setCargando] = useState(true);
   const [procesando, setProcesando] = useState(false);
-
   const [mensaje, setMensaje] = useState("");
   const [tipoMensaje, setTipoMensaje] = useState<"exito" | "error">("exito");
+  const [paginaActual, setPaginaActual] = useState(1);
+  const productosPorPagina = 5;
 
   async function cargarProductos() {
     try {
@@ -78,7 +76,7 @@ function Productos() {
     const precioNumero = Number(precio);
     const costoNumero = Number(costo);
     const existenciaNumero = Number(existencia);
-
+    
     if (
       !codigo.trim() ||
       !id_categoria ||
@@ -139,9 +137,10 @@ function Productos() {
     } finally {
       setProcesando(false);
     }
+    setPaginaActual(1);
   }
 
-  async function borrarProducto() {
+  async function borrarProducto() {    
     if (productoEliminar === null) return;
 
     try {
@@ -161,6 +160,7 @@ function Productos() {
     } finally {
       setProcesando(false);
     }
+    setPaginaActual(1);
   }
 
   function mostrarNotificacion(texto: string, tipo: "exito" | "error") {
@@ -190,6 +190,15 @@ function Productos() {
       "Categoría no encontrada"
     );
   }
+
+  const totalPaginas = Math.ceil(productos.length / productosPorPagina);
+
+  const indiceInicial = (paginaActual - 1) * productosPorPagina;
+
+  const productosPaginados = productos.slice(
+      indiceInicial,
+      indiceInicial + productosPorPagina
+  );
 
   return (
     <div className="productos">
@@ -260,7 +269,7 @@ function Productos() {
                 </td>
               </tr>
             ) : (
-              productos.map((producto) => (
+              productosPaginados.map((producto) => (
                 <tr key={producto.id_producto}>
                   <td>{producto.codigo}</td>
                   <td>{producto.nombre}</td>
@@ -454,6 +463,30 @@ function Productos() {
           </div>
         </div>
       )}
+
+      {totalPaginas > 1 && (
+    <div className="productos-paginacion">
+        <button
+            type="button"
+            onClick={() => setPaginaActual(paginaActual - 1)}
+            disabled={paginaActual === 1}
+        >
+            Anterior
+        </button>
+
+        <span>
+            Página {paginaActual} de {totalPaginas}
+        </span>
+
+        <button
+            type="button"
+            onClick={() => setPaginaActual(paginaActual + 1)}
+            disabled={paginaActual === totalPaginas}
+        >
+            Siguiente
+        </button>
+    </div>
+)}
     </div>
   );
 }

@@ -1,6 +1,8 @@
 
 import { Router } from "express";
 import { ObtenerProductosController } from "../controladores/productos/obtener-producto.controller";
+import { autenticar } from "../../middleware/autenticador";
+import { autorizarRol } from "../../middleware/autorizarRol";
 
 const router = Router();
 
@@ -32,6 +34,6 @@ const router = Router();
  */
 
 
-router.get("/obtener", ObtenerProductosController);
+router.get("/obtener", autenticar,autorizarRol("administrador","vendedor"),ObtenerProductosController);
 
 export default router;
