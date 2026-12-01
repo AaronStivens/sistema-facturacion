@@ -1,8 +1,11 @@
 
+/* CONTENEDOR PRINCIPAL */
 .clientes {
-  padding: 10px 40px;
+  padding: 20px 30px;
+  color: #e2eaff;
 }
 
+/* ENCABEZADO */
 .clientes-encabezado {
   display: flex;
   justify-content: space-between;
@@ -12,63 +15,95 @@
 
 .clientes-encabezado h3 {
   margin: 0;
-  font-size: 21px;
-  color: #1e293b;
+  font-size: 22px;
+  font-weight: 700;
+  color: #f1f5f9;
 }
 
 .clientes-encabezado p {
   margin: 7px 0 0;
-  color: #64748b;
-}
-
-.btn-agregar-cliente {
-  border: none;
-  background: #2563eb;
-  color: white;
-  padding: 11px 18px;
-  border-radius: 7px;
-  cursor: pointer;
+  color: #9aabc4;
   font-size: 14px;
 }
 
-.btn-agregar-cliente:hover {
-  background: #1d4ed8;
+/* BOTÓN AGREGAR */
+.btn-agregar-cliente {
+  border: 1px solid #4b83e8;
+  background: linear-gradient(135deg, #3b82f6, #4f6fe5);
+  color: #ffffff;
+  padding: 11px 18px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
 }
 
-/* Tabla */
+.btn-agregar-cliente:hover {
+  background: linear-gradient(135deg, #2563eb, #4338ca);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.25);
+}
+
+/* CONTENEDOR DE TABLA */
 .clientes-tabla-contenedor {
   width: 100%;
   overflow-x: auto;
+  background: #222f43;
+  border: 1px solid #34445c;
+  border-radius: 12px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
 }
 
+/* TABLA */
 .clientes-tabla {
   width: 100%;
   min-width: 850px;
   border-collapse: collapse;
-  background: white;
+  background: #222f43;
 }
 
 .clientes-tabla th,
 .clientes-tabla td {
-  padding: 14px;
+  padding: 15px;
   text-align: left;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #34445c;
   font-size: 14px;
 }
 
 .clientes-tabla th {
-  color: #64748b;
-  background: #f8fafc;
+  color: #a9bdd9;
+  background: #26364d;
   font-weight: 600;
+  letter-spacing: 0.2px;
 }
 
+.clientes-tabla td {
+  color: #d5deec;
+  background: #222f43;
+}
+
+.clientes-tabla tbody tr {
+  transition: background 0.2s ease;
+}
+
+.clientes-tabla tbody tr:hover td {
+  background: #293b55;
+}
+
+.clientes-tabla tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* TABLA VACÍA */
 .clientes-vacios {
   text-align: center !important;
-  color: #94a3b8;
-  padding: 30px !important;
+  color: #8497b3 !important;
+  padding: 35px !important;
 }
 
-/* Acciones */
+/* ACCIONES */
 .clientes-acciones {
   display: flex;
   align-items: center;
@@ -78,35 +113,46 @@
 .btn-editar-cliente,
 .btn-eliminar-cliente {
   padding: 9px 14px;
-  border-radius: 6px;
+  border-radius: 7px;
   cursor: pointer;
-  background: white;
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
 }
 
+/* EDITAR */
 .btn-editar-cliente {
-  border: 1px solid #bfdbfe;
-  color: #2563eb;
+  border: 1px solid #365e9b;
+  color: #93c5fd;
+  background: #1c3555;
 }
 
 .btn-editar-cliente:hover {
-  background: #eff6ff;
+  background: #294c78;
+  border-color: #4b83c9;
 }
 
+/* ELIMINAR */
 .btn-eliminar-cliente {
-  border: 1px solid #fecaca;
-  color: #dc2626;
+  border: 1px solid #853d52;
+  color: #fda4af;
+  background: #452737;
 }
 
 .btn-eliminar-cliente:hover {
-  background: #fef2f2;
+  background: #633044;
+  border-color: #b94c67;
 }
 
-/* Formulario */
+/* FORMULARIO */
 .modal-cliente {
   max-width: 600px;
   max-height: 90vh;
   overflow-y: auto;
+  background: #222f43;
+  color: #e2eaff;
+  border: 1px solid #34445c;
+  border-radius: 14px;
 }
 
 .cliente-formulario-grid {
@@ -126,7 +172,7 @@
 .campo-cliente label {
   font-size: 14px;
   font-weight: 600;
-  color: #334155;
+  color: #cbd5e1;
 }
 
 .campo-cliente input,
@@ -134,18 +180,25 @@
   width: 100%;
   box-sizing: border-box;
   padding: 11px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  border: 1px solid #40516a;
+  border-radius: 7px;
   font-family: inherit;
   font-size: 14px;
-  color: #334155;
+  color: #e2eaff;
+  background: #151f30;
+  transition: all 0.2s ease;
+}
+
+.campo-cliente input::placeholder,
+.campo-cliente textarea::placeholder {
+  color: #71839e;
 }
 
 .campo-cliente input:focus,
 .campo-cliente textarea:focus {
   outline: none;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
 }
 
 .campo-cliente textarea {
@@ -157,8 +210,48 @@
   grid-column: 1 / -1;
 }
 
-/* Adaptación a pantallas pequeñas */
+/* PAGINACIÓN */
+.clientes-paginacion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 20px;
+  padding-bottom: 15px;
+}
+
+.clientes-paginacion button {
+  padding: 9px 16px;
+  border: 1px solid #40516a;
+  border-radius: 7px;
+  background: #222f43;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.clientes-paginacion button:hover:not(:disabled) {
+  background: #304563;
+  border-color: #5276a8;
+  color: #ffffff;
+}
+
+.clientes-paginacion button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.clientes-paginacion span {
+  color: #a9bdd9;
+  font-size: 14px;
+}
+
+/* ADAPTACIÓN A MÓVILES */
 @media (max-width: 600px) {
+  .clientes {
+    padding: 15px;
+  }
+
   .clientes-encabezado {
     align-items: flex-start;
     flex-direction: column;
@@ -176,37 +269,8 @@
   .modal-cliente {
     padding: 20px;
   }
-}
 
-.clientes-paginacion {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 18px;
-    margin-top: 20px;
-    padding-bottom: 15px;
-}
-
-.clientes-paginacion button {
-    padding: 8px 16px;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    background-color: white;
-    color: #374151;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-.clientes-paginacion button:hover:not(:disabled) {
-    background-color: #f3f4f6;
-}
-
-.clientes-paginacion button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-.clientes-paginacion span {
-    color: #4b5563;
-    font-size: 14px;
+  .clientes-paginacion {
+    gap: 10px;
+  }
 }
