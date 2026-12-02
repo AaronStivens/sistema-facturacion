@@ -102,9 +102,13 @@ export async function crearFactura(body: CrearFacturaDTO) {
     { tipo: "disminucion" },
   );
 
-  return {
+ return {
     status: 200,
     message: "Factura creada con exito",
     Datos: FacturaID[0],
-  };
+    subtotal: NuevaFactura.subtotal,
+    descuento: NuevaFactura.descuento,
+    impuesto: NuevaFactura.impuesto,
+    total: NuevaFactura.total,
+};
 }
