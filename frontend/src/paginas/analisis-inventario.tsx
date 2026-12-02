@@ -1,20 +1,23 @@
-
 import { useEffect, useState } from "react";
 
 import {
   obtenerInteligenciaInventario,
-  type IInteligenciaInventario
+  type IInteligenciaInventario,
 } from "../servicios/analisis-inventario";
 
 import {
   obtenerAnalisisVentas,
-  type IVentaMensual
+  type IVentaMensual,
 } from "../servicios/analisisVentas";
 
 import TablaRecomendaciones from "../componentes/TablaRecomendaciones";
 import GraficaVentasMensuales from "../componentes/GraficaVentasMensuales";
-
 import "../estilos/analisis-inventario.css";
+import GraficaProductosMasVendidos from "../componentes/GraficaProductosMasVendidos";
+import {
+  obtenerProductosMasVendidos,
+  type IProductoMasVendido,
+} from "../servicios/productosMasVendidos";
 
 function InteligenciaInventario() {
   const [datos, setDatos] = useState<IInteligenciaInventario | null>(null);
@@ -24,6 +27,11 @@ function InteligenciaInventario() {
   const [ventasMensuales, setVentasMensuales] = useState<IVentaMensual[]>([]);
   const [cargandoVentas, setCargandoVentas] = useState(true);
   const [errorVentas, setErrorVentas] = useState("");
+  const [productosMasVendidos, setProductosMasVendidos] = useState<
+    IProductoMasVendido[]
+  >([]);
+  const [cargandoProductos, setCargandoProductos] = useState(false);
+  const [errorProductos, setErrorProductos] = useState("");
 
   async function cargarInteligencia() {
     try {
@@ -40,7 +48,7 @@ function InteligenciaInventario() {
       setCargando(false);
     }
   }
-  
+
   async function cargarVentasMensuales() {
     try {
       setCargandoVentas(true);
@@ -56,10 +64,29 @@ function InteligenciaInventario() {
       setCargandoVentas(false);
     }
   }
-  
+  async function cargarProductosMasVendidos() {
+    try {
+      setCargandoProductos(true);
+      setErrorProductos("");
+
+      const resultado = await obtenerProductosMasVendidos();
+      setProductosMasVendidos(resultado);
+    } catch (error: any) {
+      console.error("Error al cargar productos más vendidos:", error);
+
+      setErrorProductos(
+        error.response?.data?.mensaje ||
+          "Error al obtener los productos más vendidos",
+      );
+    } finally {
+      setCargandoProductos(false);
+    }
+  }
+
   useEffect(() => {
     cargarInteligencia();
     cargarVentasMensuales();
+    cargarProductosMasVendidos();
   }, []);
 
   if (cargando) {
@@ -74,9 +101,7 @@ function InteligenciaInventario() {
     return (
       <div className="inteligencia-error">
         <p>{error}</p>
-        <button onClick={cargarInteligencia}>
-          Reintentar
-        </button>
+        <button onClick={cargarInteligencia}>Reintentar</button>
       </div>
     );
   }
@@ -87,7 +112,6 @@ function InteligenciaInventario() {
 
   return (
     <div className="inteligencia-contenedor">
-
       <div className="inteligencia-encabezado">
         <div>
           <h2>Analisis del inventario</h2>
@@ -102,6 +126,7 @@ function InteligenciaInventario() {
           onClick={() => {
             cargarInteligencia();
             cargarVentasMensuales();
+            cargarProductosMasVendidos();
           }}
         >
           Actualizar datos
@@ -109,7 +134,6 @@ function InteligenciaInventario() {
       </div>
 
       <div className="inteligencia-indicadores">
-
         <div className="indicador-card">
           <span>Productos analizados</span>
           <h3>{resumen.total_productos}</h3>
@@ -133,28 +157,45 @@ function InteligenciaInventario() {
           <h3>{resumen.unidades_reponer}</h3>
           <p>Unidades sugeridas</p>
         </div>
-
       </div>
 
       {/* Gráfica de ventas mensuales */}
-      {cargandoVentas ? (
-        <div className="inteligencia-cargando">
-          <p>Cargando análisis de ventas...</p>
+
+      {/* Gráficas de análisis de ventas */}
+      <div className="contenedor-graficas-inventario">
+        <div className="columna-grafica">
+          {cargandoVentas ? (
+            <div className="inteligencia-cargando">
+              <p>Cargando análisis de ventas...</p>
+            </div>
+          ) : errorVentas ? (
+            <div className="inteligencia-error">
+              <p>{errorVentas}</p>
+              <button onClick={cargarVentasMensuales}>Reintentar</button>
+            </div>
+          ) : (
+            <GraficaVentasMensuales ventas={ventasMensuales} />
+          )}
         </div>
-      ) : errorVentas ? (
-        <div className="inteligencia-error">
-          <p>{errorVentas}</p>
-          <button onClick={cargarVentasMensuales}>
-            Reintentar
-          </button>
+
+        <div className="columna-grafica">
+          {cargandoProductos ? (
+            <div className="inteligencia-cargando">
+              <p>Cargando productos más vendidos...</p>
+            </div>
+          ) : errorProductos ? (
+            <div className="inteligencia-error">
+              <p>{errorProductos}</p>
+              <button onClick={cargarProductosMasVendidos}>Reintentar</button>
+            </div>
+          ) : (
+            <GraficaProductosMasVendidos datos={productosMasVendidos} />
+          )}
         </div>
-      ) : (
-        <GraficaVentasMensuales ventas={ventasMensuales} />
-      )}
+      </div>
 
       {/* Tabla de recomendaciones */}
       <TablaRecomendaciones productos={datos.productos} />
-
     </div>
   );
 }

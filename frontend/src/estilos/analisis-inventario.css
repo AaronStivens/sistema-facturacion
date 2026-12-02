@@ -322,3 +322,20 @@
     }
 }
 
+.contenedor-graficas-inventario {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.columna-grafica {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .contenedor-graficas-inventario {
+    grid-template-columns: 1fr;
+  }
+}
