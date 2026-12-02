@@ -5,6 +5,7 @@ import conexion from "../../../base-datos/conexion";
 import { generarNumeroFactura } from "../../auxiliares/numero_factura";
 import { ICliente } from "../../../base-datos/interfaces/clientes.interace";
 import { IDetalle_ventas } from "../../../base-datos/interfaces/detalle_ventas.interface";
+import { GenerarFechaAleatoria } from "../../auxiliares/fecha_aleatoria";
 
 export async function crearFactura(body: CrearFacturaDTO) {  
     //Validar que se reciban productos
@@ -63,12 +64,14 @@ export async function crearFactura(body: CrearFacturaDTO) {
       direccion: InfoCliente?.direccion ?? "",
     };
 
+    const fechaAleatoria = GenerarFechaAleatoria(2026, 10);
+
     const NuevaFactura: IVentas = {
       numero_factura: await generarNumeroFactura(),
       id_cliente: body.id_cliente,
       cliente_json: ClienteJson,
       id_usuario: body.id_usuario,
-      fecha: new Date(),
+      fecha: fechaAleatoria,
       subtotal: new Decimal(subtotalNeto ?? 0).toNumber(),
       descuento: new Decimal(Descuento ?? 0).toNumber(),
       impuesto: new Decimal(Impuestos ?? 0).toNumber(),
