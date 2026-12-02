@@ -1,7 +1,10 @@
+
 .modal-nueva-factura {
     max-width: 950px;
     max-height: 92vh;
     overflow-y: auto;
+    background: #222f43;
+    color: #f1f5f9;
 }
 
 .modal-nueva-factura .factura-modal-encabezado {
@@ -10,7 +13,7 @@
 
 .factura-modal-encabezado p {
     margin: 7px 0 0;
-    color: #64748b;
+    color: #9aabc4;
     font-size: 14px;
 }
 
@@ -20,7 +23,7 @@
 
 .nueva-factura-seccion h4 {
     margin: 0 0 15px;
-    color: #1e293b;
+    color: #f1f5f9;
     font-size: 16px;
 }
 
@@ -33,7 +36,7 @@
 }
 
 .nueva-factura-campo label {
-    color: #334155;
+    color: #cbd5e1;
     font-size: 14px;
     font-weight: 600;
 }
@@ -44,10 +47,10 @@
     width: 100%;
     box-sizing: border-box;
     padding: 11px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #40516a;
     border-radius: 6px;
-    background: white;
-    color: #334155;
+    background: #151f30;
+    color: #e2eaff;
     font-family: inherit;
     font-size: 14px;
 }
@@ -56,8 +59,12 @@
 .nueva-factura-campo select:focus,
 .nueva-factura-agregar-producto select:focus {
     outline: none;
-    border-color: #2563eb;
-    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+}
+
+.nueva-factura-campo input::placeholder {
+    color: #71829c;
 }
 
 /* Agregar productos */
@@ -72,46 +79,57 @@
     padding: 10px 17px;
     border: none;
     border-radius: 6px;
-    background: #2563eb;
+    background: linear-gradient(135deg, #3b82f6, #4f6fe5);
     color: white;
     font-size: 14px;
     cursor: pointer;
+    transition: 0.2s ease;
 }
 
 .btn-factura-agregar-producto:hover {
-    background: #1d4ed8;
+    filter: brightness(1.1);
 }
 
 /* Tabla de productos */
 .nueva-factura-tabla-contenedor {
     width: 100%;
     overflow-x: auto;
+    border: 1px solid #34445c;
+    border-radius: 8px;
 }
 
 .nueva-factura-tabla {
     width: 100%;
     min-width: 650px;
     border-collapse: collapse;
-    background: white;
+    background: #222f43;
 }
 
 .nueva-factura-tabla th,
 .nueva-factura-tabla td {
     padding: 12px;
     text-align: left;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid #34445c;
     font-size: 13px;
 }
 
 .nueva-factura-tabla th {
-    background: #f8fafc;
-    color: #64748b;
+    background: #26364d;
+    color: #a9bdd9;
     font-weight: 600;
+}
+
+.nueva-factura-tabla td {
+    color: #e2eaff;
+}
+
+.nueva-factura-tabla tbody tr:hover td {
+    background: #293a52;
 }
 
 .nueva-factura-vacio {
     padding: 25px !important;
-    color: #94a3b8;
+    color: #8fa3bf !important;
     text-align: center !important;
 }
 
@@ -119,24 +137,26 @@
     width: 75px;
     box-sizing: border-box;
     padding: 7px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #40516a;
     border-radius: 5px;
-    color: #334155;
+    background: #151f30;
+    color: #e2eaff;
 }
 
 .btn-factura-quitar {
     width: 29px;
     height: 29px;
-    border: 1px solid #fecaca;
+    border: 1px solid #754052;
     border-radius: 5px;
-    background: white;
-    color: #dc2626;
+    background: #452737;
+    color: #fda4af;
     font-size: 20px;
     cursor: pointer;
+    transition: 0.2s ease;
 }
 
 .btn-factura-quitar:hover {
-    background: #fef2f2;
+    background: #593044;
 }
 
 /* Configuración de pago */
@@ -151,9 +171,9 @@
     max-width: 380px;
     margin: 25px 0 0 auto;
     padding: 17px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #40516a;
     border-radius: 8px;
-    background: #f8fafc;
+    background: #18263a;
 }
 
 .nueva-factura-resumen div {
@@ -161,25 +181,25 @@
     justify-content: space-between;
     gap: 15px;
     margin-bottom: 12px;
-    color: #64748b;
+    color: #a9bdd9;
     font-size: 14px;
 }
 
 .nueva-factura-resumen strong {
-    color: #334155;
+    color: #e2eaff;
     font-weight: 600;
 }
 
 .nueva-factura-resumen .nueva-factura-total {
     margin: 0;
     padding-top: 13px;
-    border-top: 1px solid #cbd5e1;
-    color: #1e293b;
+    border-top: 1px solid #40516a;
+    color: #f1f5f9;
     font-size: 16px;
 }
 
 .nueva-factura-total strong {
-    color: #2563eb;
+    color: #60a5fa;
     font-size: 18px;
 }
 
@@ -191,10 +211,10 @@
     gap: 10px;
     margin-bottom: 18px;
     padding: 12px 14px;
-    border: 1px solid #fecaca;
+    border: 1px solid #754052;
     border-radius: 7px;
-    background: #fef2f2;
-    color: #991b1b;
+    background: #452737;
+    color: #fda4af;
     font-size: 14px;
 }
 
@@ -208,23 +228,24 @@
 
 .nueva-factura-cargando {
     padding: 35px;
-    color: #64748b;
+    color: #a9bdd9;
     text-align: center;
 }
 
 /* Botón guardar */
 .btn-factura-guardar {
     padding: 10px 16px;
-    border: 1px solid #2563eb;
+    border: 1px solid #3b82f6;
     border-radius: 6px;
-    background: #2563eb;
+    background: linear-gradient(135deg, #3b82f6, #4f6fe5);
     color: white;
     font-size: 14px;
     cursor: pointer;
+    transition: 0.2s ease;
 }
 
 .btn-factura-guardar:hover {
-    background: #1d4ed8;
+    filter: brightness(1.1);
 }
 
 .btn-factura-guardar:disabled,

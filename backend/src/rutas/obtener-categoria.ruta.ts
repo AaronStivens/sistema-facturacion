@@ -1,8 +1,7 @@
 import { Router } from "express";
-import { ObtenerCategoriasControlador } from "../controladores/categoria/obtener-categoria.controller";
 import { autenticar } from "../../middleware/autenticador";
 import { autorizarRol } from "../../middleware/autorizarRol";
-import { obtenerCategoria } from "../servicios/categoria/obtener-categoria.service";
+import { ObtenerCategoriasControlador } from "../controladores/categoria/obtener-categoria.controller";
 
 const router = Router();
 
@@ -34,6 +33,6 @@ const router = Router();
  *         description: Error interno del servidor.
  */
 
-router.get("/obtener", autenticar,autorizarRol("administrador","vendedor"),obtenerCategoria);
+router.get("/obtener", autenticar,autorizarRol("administrador","vendedor"),ObtenerCategoriasControlador);
 
 export default router;

@@ -1,3 +1,4 @@
+
 import {
   Users,
   FileText,
@@ -22,23 +23,32 @@ function MenuSuperior({ opcionActiva, cambiarOpcion }: MenuSuperiorProps) {
 
   return (
     <nav className="menu-superior">
-      {opciones.map((opcion) => {
-        const Icono = opcion.Icono;
+      <div className="menu-superior-contenedor">
+        {opciones.map((opcion) => {
+          const Icono = opcion.Icono;
+          const activa = opcionActiva === opcion.nombre;
 
-        return (
-          <button
-            key={opcion.nombre}
-            className={`menu-opcion ${
-              opcionActiva === opcion.nombre ? "activa" : ""
-            }`}
-            onClick={() => cambiarOpcion(opcion.nombre)}
-          >
-            <Icono size={22} strokeWidth={1.8} />
-            <span>{opcion.nombre}</span>
-            <span className="indicador-activo"></span>
-          </button>
-        );
-      })}
+          return (
+            <button
+              key={opcion.nombre}
+              type="button"
+              className={`menu-opcion ${activa ? "activa" : ""}`}
+              onClick={() => cambiarOpcion(opcion.nombre)}
+              aria-current={activa ? "page" : undefined}
+            >
+              <span className="menu-icono">
+                <Icono size={20} strokeWidth={1.9} />
+              </span>
+
+              <span className="menu-texto">
+                {opcion.nombre}
+              </span>
+
+              <span className="indicador-activo" />
+            </button>
+          );
+        })}
+      </div>
     </nav>
   );
 }

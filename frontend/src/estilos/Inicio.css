@@ -6,37 +6,159 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background-color: #f1f5f9;
+  background-color: #182235;
+  color: #e2eaff;
 }
 
 .pagina-inicio {
   min-height: 100vh;
+  background-color: #182235;
 }
 
 .contenido-principal {
-  padding: 130px 0 40px;
+  padding: 146px 25px 40px;
+  min-height: 100vh;
+  background-color: #182235;
 }
 
-
+/* ENCABEZADO */
 .barra-sistema {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 55px;
+  height: 68px;
+  padding: 0 30px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  background-color: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
+  justify-content: space-between;
+  background: #0b1424;
+  border-bottom: 1px solid #263650;
   z-index: 1001;
 }
 
+/* INFORMACIÓN DE LA EMPRESA */
+.empresa-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 
-.barra-sistema h1 {
+.empresa-logo {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+}
+
+.empresa-texto h1 {
   margin: 0;
-  color: #1e293b;
-  font-size: 20px;
+  color: #e2eaff;
+  font-size: 16px;
   font-weight: 700;
 }
 
+.empresa-texto span {
+  display: block;
+  margin-top: 3px;
+  color: #8193af;
+  font-size: 11px;
+}
+
+/* INFORMACIÓN DEL USUARIO */
+.usuario-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.usuario-avatar {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #93c5fd;
+  background: #1e3556;
+  border: 1px solid #34547e;
+}
+
+.usuario-datos {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.usuario-nombre {
+  color: #e2eaff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.usuario-rol {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #8da5c5;
+  font-size: 11px;
+}
+
+.usuario-separador {
+  width: 1px;
+  height: 32px;
+  margin: 0 5px;
+  background: #2b3c55;
+}
+
+/* BOTÓN CERRAR SESIÓN */
+.boton-cerrar-sesion {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a8b8d0;
+  background: #192940;
+  border: 1px solid #2c405d;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.boton-cerrar-sesion:hover {
+  color: #ffffff;
+  background: #b93850;
+  border-color: #d34b63;
+}
+
+/* PANTALLAS PEQUEÑAS */
+@media (max-width: 600px) {
+  .barra-sistema {
+    padding: 0 12px;
+  }
+
+  .empresa-texto h1 {
+    font-size: 13px;
+  }
+
+  .empresa-texto span {
+    font-size: 10px;
+  }
+
+  .usuario-info {
+    gap: 7px;
+  }
+
+  .usuario-avatar {
+    display: none;
+  }
+
+  .usuario-nombre {
+    font-size: 11px;
+  }
+}

@@ -3,7 +3,7 @@ import { obtenerCategoria } from "../../servicios/categoria/obtener-categoria.se
 
 export async function ObtenerCategoriasControlador(req: Request<{}, {}, {}, { idcategoria?: number }>, res: Response){
 
-    try{
+    try{        
         const ObtenetCategorias = await obtenerCategoria(req.query.idcategoria ? Number(req.query.idcategoria) : undefined);
         
         res.status(200).json({
