@@ -1,16 +1,29 @@
 
 import { useEffect, useState } from "react";
+
 import {
   obtenerInteligenciaInventario,
   type IInteligenciaInventario
-} from "../servicios/analisis-inventario"
-import "../estilos/analisis-inventario.css"
+} from "../servicios/analisis-inventario";
+
+import {
+  obtenerAnalisisVentas,
+  type IVentaMensual
+} from "../servicios/analisisVentas";
+
 import TablaRecomendaciones from "../componentes/TablaRecomendaciones";
+import GraficaVentasMensuales from "../componentes/GraficaVentasMensuales";
+
+import "../estilos/analisis-inventario.css";
 
 function InteligenciaInventario() {
   const [datos, setDatos] = useState<IInteligenciaInventario | null>(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
+
+  const [ventasMensuales, setVentasMensuales] = useState<IVentaMensual[]>([]);
+  const [cargandoVentas, setCargandoVentas] = useState(true);
+  const [errorVentas, setErrorVentas] = useState("");
 
   async function cargarInteligencia() {
     try {
@@ -27,9 +40,26 @@ function InteligenciaInventario() {
       setCargando(false);
     }
   }
+  
+  async function cargarVentasMensuales() {
+    try {
+      setCargandoVentas(true);
+      setErrorVentas("");
 
+      const resultado = await obtenerAnalisisVentas();
+
+      setVentasMensuales(resultado);
+    } catch (error) {
+      console.error("Error al cargar las ventas mensuales:", error);
+      setErrorVentas("No fue posible obtener el análisis mensual de ventas.");
+    } finally {
+      setCargandoVentas(false);
+    }
+  }
+  
   useEffect(() => {
     cargarInteligencia();
+    cargarVentasMensuales();
   }, []);
 
   if (cargando) {
@@ -60,7 +90,7 @@ function InteligenciaInventario() {
 
       <div className="inteligencia-encabezado">
         <div>
-          <h2>Inteligencia de Inventario</h2>
+          <h2>Analisis del inventario</h2>
           <p>
             Análisis y pronóstico de demanda para el periodo{" "}
             <strong>{periodo_pronosticado}</strong>
@@ -69,7 +99,10 @@ function InteligenciaInventario() {
 
         <button
           className="inteligencia-btn-actualizar"
-          onClick={cargarInteligencia}
+          onClick={() => {
+            cargarInteligencia();
+            cargarVentasMensuales();
+          }}
         >
           Actualizar datos
         </button>
@@ -102,6 +135,24 @@ function InteligenciaInventario() {
         </div>
 
       </div>
+
+      {/* Gráfica de ventas mensuales */}
+      {cargandoVentas ? (
+        <div className="inteligencia-cargando">
+          <p>Cargando análisis de ventas...</p>
+        </div>
+      ) : errorVentas ? (
+        <div className="inteligencia-error">
+          <p>{errorVentas}</p>
+          <button onClick={cargarVentasMensuales}>
+            Reintentar
+          </button>
+        </div>
+      ) : (
+        <GraficaVentasMensuales ventas={ventasMensuales} />
+      )}
+
+      {/* Tabla de recomendaciones */}
       <TablaRecomendaciones productos={datos.productos} />
 
     </div>

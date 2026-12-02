@@ -23,6 +23,7 @@ import crearFactura from "./rutas/crear-factura.ruta";
 import anularFactura from "./rutas/eliminar-factura.ruta"
 import generarFacturaPDF from "./rutas/generar-facturapdf.ruta"
 import inteligenciaInventarioRutas from "./rutas/analisis-inventario.ruta";
+import analisisVentasRutas from "./rutas/analisis-ventas.ruta";
 
 dotenv.config();
 
@@ -96,6 +97,7 @@ app.use("/api/autenticacion", autenticacion);
 //Ciencia datos
 //---------------------------------------------------------------
 app.use("/api/analisis-inventario", inteligenciaInventarioRutas);
+app.use("/api/analisis-ventas", analisisVentasRutas);
 
 // Iniciar servidor
 app.listen(PUERTO, () => {
