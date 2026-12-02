@@ -1,0 +1,24 @@
+
+.grafica-productos-mas-vendidos {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 20px;
+  background: #222f43;
+  border: 1px solid #34445c;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.grafica-productos-mas-vendidos h3 {
+  margin: 0 0 6px;
+  color: #f1f5f9;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.grafica-productos-mas-vendidos p {
+  margin: 0 0 15px;
+  color: #a9bdd9;
+  font-size: 13px;
+}

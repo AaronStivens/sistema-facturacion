@@ -3,7 +3,7 @@ import {
   Users,
   FileText,
   Package,
-  ChartNoAxesCombined
+  BrainCircuit
 } from "lucide-react";
 
 import "../estilos/MenuSuperior.css";
@@ -18,7 +18,10 @@ function MenuSuperior({ opcionActiva, cambiarOpcion }: MenuSuperiorProps) {
     { nombre: "Clientes", Icono: Users },
     { nombre: "Facturas", Icono: FileText },
     { nombre: "Inventario", Icono: Package },
-    { nombre: "Reporte venta", Icono: ChartNoAxesCombined }
+    {
+      nombre: "Inteligencia de Inventario",
+      Icono: BrainCircuit
+    },
   ];
 
   return (
@@ -40,9 +43,7 @@ function MenuSuperior({ opcionActiva, cambiarOpcion }: MenuSuperiorProps) {
                 <Icono size={20} strokeWidth={1.9} />
               </span>
 
-              <span className="menu-texto">
-                {opcion.nombre}
-              </span>
+              <span className="menu-texto">{opcion.nombre}</span>
 
               <span className="indicador-activo" />
             </button>
