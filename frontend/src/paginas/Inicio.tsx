@@ -1,20 +1,13 @@
-
 import { useState } from "react";
-import {
-  Building2,
-  UserRound,
-  LogOut,
-  ShieldCheck
-} from "lucide-react";
+import { Building2, UserRound, LogOut, ShieldCheck } from "lucide-react";
 
 import MenuSuperior from "../componentes/MenuSuperior";
 import "../estilos/Inicio.css";
-
 import Inventario from "./Inventario";
 import Clientes from "../componentes/Clientes";
 import Facturas from "../componentes/facturas";
-
 import type { Usuario } from "../servicios/autenticacion";
+import InteligenciaInventario from "./analisis-inventario";
 
 interface InicioProps {
   usuario: Usuario;
@@ -26,9 +19,7 @@ function Inicio({ usuario, alCerrarSesion }: InicioProps) {
 
   return (
     <div className="pagina-inicio">
-
       <header className="barra-sistema">
-
         <div className="empresa-info">
           <div className="empresa-logo">
             <Building2 size={24} />
@@ -41,21 +32,16 @@ function Inicio({ usuario, alCerrarSesion }: InicioProps) {
         </div>
 
         <div className="usuario-info">
-
           <div className="usuario-avatar">
             <UserRound size={21} />
           </div>
 
           <div className="usuario-datos">
-            <span className="usuario-nombre">
-              {usuario.nombre}
-            </span>
+            <span className="usuario-nombre">{usuario.nombre}</span>
 
             <span className="usuario-rol">
               <ShieldCheck size={13} />
-              {usuario.rol === "administrador"
-                ? "Administrador"
-                : "Vendedor"}
+              {usuario.rol === "administrador" ? "Administrador" : "Vendedor"}
             </span>
           </div>
 
@@ -69,7 +55,6 @@ function Inicio({ usuario, alCerrarSesion }: InicioProps) {
           >
             <LogOut size={19} />
           </button>
-
         </div>
       </header>
 
@@ -85,16 +70,15 @@ function Inicio({ usuario, alCerrarSesion }: InicioProps) {
           <Clientes />
         ) : opcionActiva === "Facturas" ? (
           <Facturas />
+        ) : opcionActiva === "Inteligencia de Inventario" ? (
+          <InteligenciaInventario />
         ) : (
           <>
             <h2>{opcionActiva}</h2>
-            <p>
-              Bienvenido al módulo de {opcionActiva.toLowerCase()}.
-            </p>
+            <p>Bienvenido al módulo de {opcionActiva.toLowerCase()}.</p>
           </>
         )}
       </main>
-
     </div>
   );
 }
