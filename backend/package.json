@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "tsx watch src/servidor.ts",
     "build": "tsc",
-    "start": "node dist/servidor.js",
+    "start": "node dist/src/servidor.js",
     "test": "jest",
     "generar:facturas": "tsx ./src/scripts/generar-facturas.ts"
   },
