@@ -1,11 +1,11 @@
 import express from "express";
 import cors from "cors";
-import dotenv from "dotenv";
+import "dotenv/config";
 import swaggerUi from "swagger-ui-express";
 import documentacionSwagger from "./configuracion/swagger";
 import conexion from "../base-datos/conexion";
 import "reflect-metadata";
-import autenticacion from "./rutas/autenticacion.ruta"
+import autenticacion from "./rutas/autenticacion.ruta";
 
 //Rutas
 import crearCategoriaRuta from "./rutas/crear-categoria.ruta";
@@ -20,20 +20,31 @@ import eliminarClienteRuta from "./rutas/eliminar-cliente.ruta";
 import editarProductoRuta from "./rutas/editar-cliente.ruta";
 import obtenerFacturas from "./rutas/obtener-facturas.ruta";
 import crearFactura from "./rutas/crear-factura.ruta";
-import anularFactura from "./rutas/eliminar-factura.ruta"
-import generarFacturaPDF from "./rutas/generar-facturapdf.ruta"
+import anularFactura from "./rutas/eliminar-factura.ruta";
+import generarFacturaPDF from "./rutas/generar-facturapdf.ruta";
 import inteligenciaInventarioRutas from "./rutas/analisis-inventario.ruta";
 import analisisVentasRutas from "./rutas/analisis-ventas.ruta";
-import productosMasVendidosRutas from "./rutas/productos-mas-vendidos.ruta"
-
-
-dotenv.config();
+import productosMasVendidosRutas from "./rutas/productos-mas-vendidos.ruta";
 
 const app = express();
 const PUERTO = process.env.PORT || 3000;
 
-// Middlewares globales
-app.use(cors());
+const origenesPermitidos = [
+  "http://localhost:5173",
+  process.env.FRONTEND_URL,
+].filter(Boolean) as string[];
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || origenesPermitidos.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error("Origen no permitido por CORS"));
+    },
+  }),
+);
 app.use(express.json());
 app.use(
   "/api/documentacion",
@@ -41,7 +52,7 @@ app.use(
   swaggerUi.setup(documentacionSwagger),
 );
 
-// Ruta de testeo
+// HealthCheck
 app.get("/api/estado-bd", async (_req, res) => {
   try {
     await conexion.raw("SELECT 1");
@@ -87,8 +98,8 @@ app.use("/api/clientes", editarProductoRuta);
 //---------------------------------------------------------------
 app.use("/api/facturas", obtenerFacturas);
 app.use("/api/facturas", crearFactura);
-app.use("/api/facturas", anularFactura)
-app.use("/api/facturas", generarFacturaPDF)
+app.use("/api/facturas", anularFactura);
+app.use("/api/facturas", generarFacturaPDF);
 
 //---------------------------------------------------------------
 //Login
@@ -104,7 +115,5 @@ app.use("/api/productos-mas-vendidos", productosMasVendidosRutas);
 
 // Iniciar servidor
 app.listen(PUERTO, () => {
-  console.log(
-    `Servidor ejecutándose en http://localhost:${PUERTO}/api/estado-bd`,
-  );
+  console.log(`Servidor ejecutándose en el puerto ${PUERTO}`);
 });
