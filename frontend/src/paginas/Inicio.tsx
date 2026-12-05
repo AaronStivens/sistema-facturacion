@@ -1,13 +1,11 @@
-import { useState } from "react";
+
 import { Building2, UserRound, LogOut, ShieldCheck } from "lucide-react";
+import { Outlet } from "react-router-dom";
 
 import MenuSuperior from "../componentes/MenuSuperior";
 import "../estilos/Inicio.css";
-import Inventario from "./Inventario";
-import Clientes from "../componentes/Clientes";
-import Facturas from "../componentes/facturas";
+
 import type { Usuario } from "../servicios/autenticacion";
-import InteligenciaInventario from "./analisis-inventario";
 
 interface InicioProps {
   usuario: Usuario;
@@ -15,8 +13,6 @@ interface InicioProps {
 }
 
 function Inicio({ usuario, alCerrarSesion }: InicioProps) {
-  const [opcionActiva, setOpcionActiva] = useState("Clientes");
-
   return (
     <div className="pagina-inicio">
       <header className="barra-sistema">
@@ -58,26 +54,10 @@ function Inicio({ usuario, alCerrarSesion }: InicioProps) {
         </div>
       </header>
 
-      <MenuSuperior
-        opcionActiva={opcionActiva}
-        cambiarOpcion={setOpcionActiva}
-      />
+      <MenuSuperior />
 
       <main className="contenido-principal">
-        {opcionActiva === "Inventario" ? (
-          <Inventario />
-        ) : opcionActiva === "Clientes" ? (
-          <Clientes />
-        ) : opcionActiva === "Facturas" ? (
-          <Facturas />
-        ) : opcionActiva === "Inteligencia de Inventario" ? (
-          <InteligenciaInventario />
-        ) : (
-          <>
-            <h2>{opcionActiva}</h2>
-            <p>Bienvenido al módulo de {opcionActiva.toLowerCase()}.</p>
-          </>
-        )}
+        <Outlet />
       </main>
     </div>
   );

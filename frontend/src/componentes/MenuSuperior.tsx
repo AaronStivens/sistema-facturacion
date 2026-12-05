@@ -6,20 +6,17 @@ import {
   BrainCircuit
 } from "lucide-react";
 
+import { NavLink } from "react-router-dom";
 import "../estilos/MenuSuperior.css";
 
-interface MenuSuperiorProps {
-  opcionActiva: string;
-  cambiarOpcion: (opcion: string) => void;
-}
-
-function MenuSuperior({ opcionActiva, cambiarOpcion }: MenuSuperiorProps) {
+function MenuSuperior() {
   const opciones = [
-    { nombre: "Clientes", Icono: Users },
-    { nombre: "Facturas", Icono: FileText },
-    { nombre: "Inventario", Icono: Package },
+    { nombre: "Clientes", ruta: "/clientes", Icono: Users },
+    { nombre: "Facturas", ruta: "/facturas", Icono: FileText },
+    { nombre: "Inventario", ruta: "/inventario", Icono: Package },
     {
       nombre: "Inteligencia de Inventario",
+      ruta: "/analisis-inventario",
       Icono: BrainCircuit
     },
   ];
@@ -29,15 +26,14 @@ function MenuSuperior({ opcionActiva, cambiarOpcion }: MenuSuperiorProps) {
       <div className="menu-superior-contenedor">
         {opciones.map((opcion) => {
           const Icono = opcion.Icono;
-          const activa = opcionActiva === opcion.nombre;
 
           return (
-            <button
-              key={opcion.nombre}
-              type="button"
-              className={`menu-opcion ${activa ? "activa" : ""}`}
-              onClick={() => cambiarOpcion(opcion.nombre)}
-              aria-current={activa ? "page" : undefined}
+            <NavLink
+              key={opcion.ruta}
+              to={opcion.ruta}
+              className={({ isActive }) =>
+                `menu-opcion ${isActive ? "activa" : ""}`
+              }
             >
               <span className="menu-icono">
                 <Icono size={20} strokeWidth={1.9} />
@@ -46,7 +42,7 @@ function MenuSuperior({ opcionActiva, cambiarOpcion }: MenuSuperiorProps) {
               <span className="menu-texto">{opcion.nombre}</span>
 
               <span className="indicador-activo" />
-            </button>
+            </NavLink>
           );
         })}
       </div>
