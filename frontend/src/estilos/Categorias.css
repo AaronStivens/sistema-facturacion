@@ -446,3 +446,14 @@
         padding: 20px;
     }
 }
+.contenedor-boton-restringido {
+  display: inline-flex;
+  cursor: not-allowed;
+}
+
+.btn-agregar-categoria:disabled,
+.btn-eliminar-categoria:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}

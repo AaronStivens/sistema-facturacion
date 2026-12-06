@@ -2,8 +2,13 @@ import { useState } from "react";
 import "../estilos/Inventario.css";
 import Categorias from "../componentes/Categorias";
 import Productos from "../componentes/Productos";
+import type { Usuario } from "../servicios/autenticacion";
 
-function Inventario() {
+interface InventarioProps {
+  usuario: Usuario;
+}
+
+function Inventario({ usuario }: InventarioProps) {
   const [seccionActiva, setSeccionActiva] = useState("productos");
 
   return (
@@ -29,7 +34,11 @@ function Inventario() {
       </div>
 
       <div className="inventario-contenido">
-        {seccionActiva === "productos" ? <Productos /> : <Categorias />}
+        {seccionActiva === "productos" ? (
+          <Productos />
+        ) : (
+          <Categorias usuario={usuario} />
+        )}
       </div>
     </div>
   );
