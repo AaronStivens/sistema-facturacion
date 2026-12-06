@@ -1,23 +1,28 @@
+
 import { obtenerHistorialVentas } from "./preparacion-datos";
 import { generarPronosticoDemanda } from "./pronostico-demanda";
 import { obtenerExistenciasProductos } from "./consulta-inventario";
 import { generarRecomendaciones } from "./recomendacion-inventario";
 
 export async function obtenerInteligenciaInventario() {
-    
-  //Obtener historial de ventas
+
+  // Obtener historial de ventas
   const historial = await obtenerHistorialVentas();
 
-  //Generar pronóstico de demanda
+  // Generar pronóstico de demanda
   const pronosticos = generarPronosticoDemanda(historial);
 
-  //Consultar existencias actuales
+  // Consultar existencias actuales
   const existencias = await obtenerExistenciasProductos();
 
-  //Generar recomendaciones de inventario
+  // Generar recomendaciones de inventario
   const recomendaciones = generarRecomendaciones(pronosticos, existencias);
 
-  //Calcular indicadores generales
+  // Obtener periodo pronosticado
+  const periodoPronosticado =
+    pronosticos[0]?.periodo_pronosticado ?? null;
+
+  // Calcular indicadores generales
   const resumen = {
     total_productos: recomendaciones.length,
 
@@ -45,7 +50,7 @@ export async function obtenerInteligenciaInventario() {
   };
 
   return {
-    periodo_pronosticado: "2027-01",
+    periodo_pronosticado: periodoPronosticado,
     resumen,
     productos: recomendaciones,
   };

@@ -12,9 +12,9 @@ export interface IProductoInteligencia {
   id_producto: number;
   id_categoria: number;
   producto: string;
-  ventas_octubre: number;
-  ventas_noviembre: number;
-  ventas_diciembre: number;
+  ventas_hace_2_meses: number;
+  ventas_mes_anterior: number;
+  ventas_ultimo_mes: number;
   demanda_estimada: number;
   periodo_pronosticado: string;
   existencia_actual: number;
