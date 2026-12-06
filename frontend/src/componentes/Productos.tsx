@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import {
   obtenerProductos,
@@ -8,12 +9,20 @@ import {
 import { obtenerCategorias, type ICategoria } from "../servicios/categoria";
 import axios from "axios";
 import "../estilos/Productos.css";
+import type { Usuario } from "../servicios/autenticacion";
 
-function Productos() {
+interface ProductosProps {
+  usuario: Usuario;
+}
+
+function Productos({ usuario }: ProductosProps) {
+  const esAdministrador = usuario.rol === "administrador";
+
   const [productos, setProductos] = useState<IProducto[]>([]);
   const [categorias, setCategorias] = useState<ICategoria[]>([]);
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
   const [productoEliminar, setProductoEliminar] = useState<number | null>(null);
+
   const [codigo, setCodigo] = useState("");
   const [id_categoria, setIdCategoria] = useState("");
   const [nombre, setNombre] = useState("");
@@ -21,23 +30,28 @@ function Productos() {
   const [precio, setPrecio] = useState("");
   const [costo, setCosto] = useState("");
   const [existencia, setExistencia] = useState("");
+
   const [cargando, setCargando] = useState(true);
   const [procesando, setProcesando] = useState(false);
+
   const [mensaje, setMensaje] = useState("");
   const [tipoMensaje, setTipoMensaje] = useState<"exito" | "error">("exito");
+
   const [paginaActual, setPaginaActual] = useState(1);
   const productosPorPagina = 5;
 
   async function cargarProductos() {
     try {
       setCargando(true);
+
       const datos = await obtenerProductos();
       setProductos(datos);
     } catch (error) {
       console.error("Error al obtener productos:", error);
+
       mostrarNotificacion(
         obtenerMensajeError(error, "No se pudieron cargar los productos."),
-        "error",
+        "error"
       );
     } finally {
       setCargando(false);
@@ -50,9 +64,10 @@ function Productos() {
       setCategorias(datos);
     } catch (error) {
       console.error("Error al obtener categorías:", error);
+
       mostrarNotificacion(
         obtenerMensajeError(error, "No se pudieron cargar las categorías."),
-        "error",
+        "error"
       );
     }
   }
@@ -76,7 +91,7 @@ function Productos() {
     const precioNumero = Number(precio);
     const costoNumero = Number(costo);
     const existenciaNumero = Number(existencia);
-    
+
     if (
       !codigo.trim() ||
       !id_categoria ||
@@ -85,7 +100,10 @@ function Productos() {
       costo.trim() === "" ||
       existencia.trim() === ""
     ) {
-      mostrarNotificacion("Completa todos los campos obligatorios.", "error");
+      mostrarNotificacion(
+        "Completa todos los campos obligatorios.",
+        "error"
+      );
       return;
     }
 
@@ -97,7 +115,7 @@ function Productos() {
     ) {
       mostrarNotificacion(
         "El precio y el costo deben ser números válidos mayores o iguales a cero.",
-        "error",
+        "error"
       );
       return;
     }
@@ -105,7 +123,7 @@ function Productos() {
     if (!Number.isInteger(existenciaNumero) || existenciaNumero < 0) {
       mostrarNotificacion(
         "La existencia debe ser un número entero mayor o igual a cero.",
-        "error",
+        "error"
       );
       return;
     }
@@ -127,20 +145,22 @@ function Productos() {
       setMostrarFormulario(false);
 
       mostrarNotificacion("¡Producto creado con éxito!", "exito");
+
       await cargarProductos();
+      setPaginaActual(1);
     } catch (error) {
       console.error("Error al crear producto:", error);
+
       mostrarNotificacion(
         obtenerMensajeError(error, "No se pudo crear el producto."),
-        "error",
+        "error"
       );
     } finally {
       setProcesando(false);
     }
-    setPaginaActual(1);
   }
 
-  async function borrarProducto() {    
+  async function borrarProducto() {
     if (productoEliminar === null) return;
 
     try {
@@ -150,20 +170,25 @@ function Productos() {
       setProductoEliminar(null);
 
       mostrarNotificacion("¡Producto eliminado con éxito!", "exito");
+
       await cargarProductos();
+      setPaginaActual(1);
     } catch (error) {
       console.error("Error al eliminar producto:", error);
+
       mostrarNotificacion(
         obtenerMensajeError(error, "No se pudo eliminar el producto."),
-        "error",
+        "error"
       );
     } finally {
       setProcesando(false);
     }
-    setPaginaActual(1);
   }
 
-  function mostrarNotificacion(texto: string, tipo: "exito" | "error") {
+  function mostrarNotificacion(
+    texto: string,
+    tipo: "exito" | "error"
+  ) {
     setMensaje(texto);
     setTipoMensaje(tipo);
 
@@ -172,7 +197,10 @@ function Productos() {
     }, 3500);
   }
 
-  function obtenerMensajeError(error: unknown, mensajePredeterminado: string) {
+  function obtenerMensajeError(
+    error: unknown,
+    mensajePredeterminado: string
+  ) {
     if (axios.isAxiosError(error)) {
       const mensajeBackend = error.response?.data?.mensaje;
 
@@ -186,18 +214,21 @@ function Productos() {
 
   function obtenerNombreCategoria(id: number) {
     return (
-      categorias.find((categoria) => categoria.id_categoria === id)?.nombre ||
-      "Categoría no encontrada"
+      categorias.find(
+        (categoria) => categoria.id_categoria === id
+      )?.nombre || "Categoría no encontrada"
     );
   }
 
-  const totalPaginas = Math.ceil(productos.length / productosPorPagina);
+  const totalPaginas = Math.ceil(
+    productos.length / productosPorPagina
+  );
 
   const indiceInicial = (paginaActual - 1) * productosPorPagina;
 
   const productosPaginados = productos.slice(
-      indiceInicial,
-      indiceInicial + productosPorPagina
+    indiceInicial,
+    indiceInicial + productosPorPagina
   );
 
   return (
@@ -208,15 +239,25 @@ function Productos() {
           <p>Administra los productos de tu inventario.</p>
         </div>
 
-        <button
-          className="btn-agregar-producto"
-          onClick={() => {
-            setMensaje("");
-            setMostrarFormulario(true);
-          }}
+        <span
+          className="contenedor-boton-restringido"
+          title={
+            !esAdministrador
+              ? "No tienes permiso para realizar esta acción"
+              : "Crear nuevo producto"
+          }
         >
-          + Nuevo producto
-        </button>
+          <button
+            className="btn-agregar-producto"
+            disabled={!esAdministrador}
+            onClick={() => {
+              setMensaje("");
+              setMostrarFormulario(true);
+            }}
+          >
+            + Nuevo producto
+          </button>
+        </span>
       </div>
 
       {mensaje && (
@@ -273,30 +314,53 @@ function Productos() {
                 <tr key={producto.id_producto}>
                   <td>{producto.codigo}</td>
                   <td>{producto.nombre}</td>
-                  <td>{producto.descripcion || "Sin descripción"}</td>
-                  <td>{obtenerNombreCategoria(producto.id_categoria)}</td>
+                  <td>
+                    {producto.descripcion || "Sin descripción"}
+                  </td>
+                  <td>
+                    {obtenerNombreCategoria(producto.id_categoria)}
+                  </td>
                   <td>${Number(producto.precio).toFixed(2)}</td>
                   <td>${Number(producto.costo).toFixed(2)}</td>
                   <td>{producto.existencia}</td>
+
                   <td>
                     <div className="productos-acciones">
-                      <button
-                        className="btn-editar-producto"
-                        disabled
-                        title="Próximamente"
+                      <span
+                        className="contenedor-boton-restringido"
+                        title={
+                          !esAdministrador
+                            ? "No tienes permiso para realizar esta acción"
+                            : "Próximamente"
+                        }
                       >
-                        Editar
-                      </button>
+                        <button
+                          className="btn-editar-producto"
+                          disabled
+                        >
+                          Editar
+                        </button>
+                      </span>
 
-                      <button
-                        className="btn-eliminar-producto"
-                        onClick={() => {
-                          setMensaje("");
-                          setProductoEliminar(producto.id_producto);
-                        }}
+                      <span
+                        className="contenedor-boton-restringido"
+                        title={
+                          !esAdministrador
+                            ? "No tienes permiso para realizar esta acción"
+                            : "Eliminar producto"
+                        }
                       >
-                        Eliminar
-                      </button>
+                        <button
+                          className="btn-eliminar-producto"
+                          disabled={!esAdministrador}
+                          onClick={() => {
+                            setMensaje("");
+                            setProductoEliminar(producto.id_producto);
+                          }}
+                        >
+                          Eliminar
+                        </button>
+                      </span>
                     </div>
                   </td>
                 </tr>
@@ -340,7 +404,10 @@ function Productos() {
                   value={id_categoria}
                   onChange={(e) => setIdCategoria(e.target.value)}
                 >
-                  <option value="">Selecciona una categoría</option>
+                  <option value="">
+                    Selecciona una categoría
+                  </option>
+
                   {categorias.map((categoria) => (
                     <option
                       key={categoria.id_categoria}
@@ -423,7 +490,9 @@ function Productos() {
                 onClick={guardarProducto}
                 disabled={procesando}
               >
-                {procesando ? "Guardando..." : "Guardar producto"}
+                {procesando
+                  ? "Guardando..."
+                  : "Guardar producto"}
               </button>
             </div>
           </div>
@@ -439,8 +508,8 @@ function Productos() {
             <h3>¿Eliminar producto?</h3>
 
             <p>
-              ¿Estás seguro de que deseas eliminar este producto? Esta acción no
-              se puede deshacer.
+              ¿Estás seguro de que deseas eliminar este producto?
+              Esta acción no se puede deshacer.
             </p>
 
             <div className="modal-acciones">
@@ -457,36 +526,39 @@ function Productos() {
                 onClick={borrarProducto}
                 disabled={procesando}
               >
-                {procesando ? "Eliminando..." : "Sí, eliminar"}
+                {procesando
+                  ? "Eliminando..."
+                  : "Sí, eliminar"}
               </button>
             </div>
           </div>
         </div>
       )}
 
+      {/* Paginación */}
       {totalPaginas > 1 && (
-    <div className="productos-paginacion">
-        <button
+        <div className="productos-paginacion">
+          <button
             type="button"
             onClick={() => setPaginaActual(paginaActual - 1)}
             disabled={paginaActual === 1}
-        >
+          >
             Anterior
-        </button>
+          </button>
 
-        <span>
+          <span>
             Página {paginaActual} de {totalPaginas}
-        </span>
+          </span>
 
-        <button
+          <button
             type="button"
             onClick={() => setPaginaActual(paginaActual + 1)}
             disabled={paginaActual === totalPaginas}
-        >
+          >
             Siguiente
-        </button>
-    </div>
-)}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

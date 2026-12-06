@@ -35,7 +35,7 @@ function Inventario({ usuario }: InventarioProps) {
 
       <div className="inventario-contenido">
         {seccionActiva === "productos" ? (
-          <Productos />
+          <Productos usuario={usuario} />
         ) : (
           <Categorias usuario={usuario} />
         )}
