@@ -30,4 +30,9 @@ module.exports = {
     "json-summary",
     "lcov",
   ],
+
+  testPathIgnorePatterns: [
+  "/node_modules/",
+  "/dist/"
+],
 };
