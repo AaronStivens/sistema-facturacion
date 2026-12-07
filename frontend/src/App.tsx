@@ -69,9 +69,18 @@ function App() {
 
           <Route path="inicio" element={<Navigate to="/clientes" replace />} />
 
-          <Route path="clientes" element={<Clientes />} />
-          <Route path="facturas" element={<Facturas />} />
-          <Route path="inventario" element={<Inventario />} />
+          <Route
+            path="clientes"
+            element={<Clientes usuario={usuario!} />}
+          />
+          <Route
+              path="facturas"
+              element={<Facturas usuario={usuario!} />}
+          />
+          <Route
+            path="inventario"
+            element={<Inventario usuario={usuario!} />}
+          />
           <Route
             path="analisis-inventario"
             element={<InteligenciaInventario />}

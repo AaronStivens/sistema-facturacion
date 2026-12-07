@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import {
   obtenerClientes,
@@ -8,8 +9,15 @@ import {
 } from "../servicios/clientes";
 import axios from "axios";
 import "../estilos/clientes.css";
+import type { Usuario } from "../servicios/autenticacion";
 
-function Clientes() {
+interface ClientesProps {
+  usuario: Usuario;
+}
+
+function Clientes({ usuario }: ClientesProps) {
+  const esAdministrador = usuario.rol === "administrador";
+
   const [clientes, setClientes] = useState<ICliente[]>([]);
 
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
@@ -27,19 +35,22 @@ function Clientes() {
 
   const [mensaje, setMensaje] = useState("");
   const [tipoMensaje, setTipoMensaje] = useState<"exito" | "error">("exito");
+
   const [paginaActual, setPaginaActual] = useState(1);
   const clientesPorPagina = 5;
 
   async function cargarClientes() {
     try {
       setCargando(true);
+
       const datos = await obtenerClientes();
       setClientes(datos);
     } catch (error) {
       console.error("Error al obtener clientes:", error);
+
       mostrarNotificacion(
         obtenerMensajeError(error, "No se pudieron cargar los clientes."),
-        "error",
+        "error"
       );
     } finally {
       setCargando(false);
@@ -60,12 +71,16 @@ function Clientes() {
   }
 
   function abrirFormularioCrear() {
+    if (!esAdministrador) return;
+
     limpiarFormulario();
     setMensaje("");
     setMostrarFormulario(true);
   }
 
   async function abrirFormularioEditar(id: number) {
+    if (!esAdministrador) return;
+
     try {
       setProcesando(true);
       setMensaje("");
@@ -73,7 +88,10 @@ function Clientes() {
       const cliente = clientes.find((c) => c.id_cliente === id);
 
       if (!cliente) {
-        mostrarNotificacion("No se encontró el cliente seleccionado.", "error");
+        mostrarNotificacion(
+          "No se encontró el cliente seleccionado.",
+          "error"
+        );
         return;
       }
 
@@ -87,9 +105,10 @@ function Clientes() {
       setMostrarFormulario(true);
     } catch (error) {
       console.error("Error al cargar cliente:", error);
+
       mostrarNotificacion(
         obtenerMensajeError(error, "No se pudo cargar el cliente."),
-        "error",
+        "error"
       );
     } finally {
       setProcesando(false);
@@ -97,13 +116,24 @@ function Clientes() {
   }
 
   async function guardarCliente() {
+    if (!esAdministrador) return;
+
     if (!nombre.trim()) {
-      mostrarNotificacion("El nombre del cliente es obligatorio.", "error");
+      mostrarNotificacion(
+        "El nombre del cliente es obligatorio.",
+        "error"
+      );
       return;
     }
 
-    if (correo.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo.trim())) {
-      mostrarNotificacion("Ingresa un correo electrónico válido.", "error");
+    if (
+      correo.trim() &&
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo.trim())
+    ) {
+      mostrarNotificacion(
+        "Ingresa un correo electrónico válido.",
+        "error"
+      );
       return;
     }
 
@@ -124,59 +154,74 @@ function Clientes() {
           ...datos,
         });
 
-        mostrarNotificacion("¡Cliente actualizado con éxito!", "exito");
+        mostrarNotificacion(
+          "¡Cliente actualizado con éxito!",
+          "exito"
+        );
       } else {
         await crearCliente(datos);
 
-        mostrarNotificacion("¡Cliente creado con éxito!", "exito");
+        mostrarNotificacion(
+          "¡Cliente creado con éxito!",
+          "exito"
+        );
       }
 
       limpiarFormulario();
       setMostrarFormulario(false);
 
       await cargarClientes();
+      setPaginaActual(1);
     } catch (error) {
       console.error("Error al guardar cliente:", error);
+
       mostrarNotificacion(
         obtenerMensajeError(
           error,
           clienteEditar !== null
             ? "No se pudo actualizar el cliente."
-            : "No se pudo crear el cliente.",
+            : "No se pudo crear el cliente."
         ),
-        "error",
+        "error"
       );
     } finally {
       setProcesando(false);
     }
-    setPaginaActual(1);
   }
 
   async function borrarCliente() {
-    if (clienteEliminar === null) return;
+    if (!esAdministrador || clienteEliminar === null) return;
 
     try {
       setProcesando(true);
 
       await eliminarCliente(clienteEliminar);
+
       setClienteEliminar(null);
       setPaginaActual(1);
 
-      mostrarNotificacion("¡Cliente eliminado con éxito!", "exito");
+      mostrarNotificacion(
+        "¡Cliente eliminado con éxito!",
+        "exito"
+      );
 
       await cargarClientes();
     } catch (error) {
       console.error("Error al eliminar cliente:", error);
+
       mostrarNotificacion(
         obtenerMensajeError(error, "No se pudo eliminar el cliente."),
-        "error",
+        "error"
       );
     } finally {
       setProcesando(false);
     }
   }
 
-  function mostrarNotificacion(texto: string, tipo: "exito" | "error") {
+  function mostrarNotificacion(
+    texto: string,
+    tipo: "exito" | "error"
+  ) {
     setMensaje(texto);
     setTipoMensaje(tipo);
 
@@ -185,7 +230,10 @@ function Clientes() {
     }, 3500);
   }
 
-  function obtenerMensajeError(error: unknown, mensajePredeterminado: string) {
+  function obtenerMensajeError(
+    error: unknown,
+    mensajePredeterminado: string
+  ) {
     if (axios.isAxiosError(error)) {
       const mensajeBackend = error.response?.data?.mensaje;
 
@@ -197,14 +245,17 @@ function Clientes() {
     return mensajePredeterminado;
   }
 
-  const totalPaginas = Math.ceil(clientes.length / clientesPorPagina);
+  const totalPaginas = Math.ceil(
+    clientes.length / clientesPorPagina
+  );
 
   const indiceInicial = (paginaActual - 1) * clientesPorPagina;
 
   const clientesPaginados = clientes.slice(
     indiceInicial,
-    indiceInicial + clientesPorPagina,
+    indiceInicial + clientesPorPagina
   );
+
   return (
     <div className="clientes">
       <div className="clientes-encabezado">
@@ -213,9 +264,22 @@ function Clientes() {
           <p>Administra la información de tus clientes.</p>
         </div>
 
-        <button className="btn-agregar-cliente" onClick={abrirFormularioCrear}>
-          + Nuevo cliente
-        </button>
+        <span
+          className="contenedor-boton-restringido"
+          title={
+            !esAdministrador
+              ? "No tienes permiso para realizar esta acción"
+              : "Crear nuevo cliente"
+          }
+        >
+          <button
+            className="btn-agregar-cliente"
+            disabled={!esAdministrador}
+            onClick={abrirFormularioCrear}
+          >
+            + Nuevo cliente
+          </button>
+        </span>
       </div>
 
       {mensaje && (
@@ -259,7 +323,7 @@ function Clientes() {
                   Cargando clientes...
                 </td>
               </tr>
-            ) : clientes?.length === 0 ? (
+            ) : clientes.length === 0 ? (
               <tr>
                 <td colSpan={6} className="clientes-vacios">
                   No hay clientes registrados.
@@ -273,26 +337,47 @@ function Clientes() {
                   <td>{cliente.telefono || "—"}</td>
                   <td>{cliente.correo || "—"}</td>
                   <td>{cliente.direccion || "—"}</td>
+
                   <td>
                     <div className="clientes-acciones">
-                      <button
-                        className="btn-editar-cliente"
-                        onClick={() =>
-                          abrirFormularioEditar(cliente.id_cliente)
+                      <span
+                        className="contenedor-boton-restringido"
+                        title={
+                          !esAdministrador
+                            ? "No tienes permiso para realizar esta acción"
+                            : "Editar cliente"
                         }
                       >
-                        Editar
-                      </button>
+                        <button
+                          className="btn-editar-cliente"
+                          disabled={!esAdministrador}
+                          onClick={() =>
+                            abrirFormularioEditar(cliente.id_cliente)
+                          }
+                        >
+                          Editar
+                        </button>
+                      </span>
 
-                      <button
-                        className="btn-eliminar-cliente"
-                        onClick={() => {
-                          setMensaje("");
-                          setClienteEliminar(cliente.id_cliente);
-                        }}
+                      <span
+                        className="contenedor-boton-restringido"
+                        title={
+                          !esAdministrador
+                            ? "No tienes permiso para realizar esta acción"
+                            : "Eliminar cliente"
+                        }
                       >
-                        Eliminar
-                      </button>
+                        <button
+                          className="btn-eliminar-cliente"
+                          disabled={!esAdministrador}
+                          onClick={() => {
+                            setMensaje("");
+                            setClienteEliminar(cliente.id_cliente);
+                          }}
+                        >
+                          Eliminar
+                        </button>
+                      </span>
                     </div>
                   </td>
                 </tr>
@@ -303,12 +388,14 @@ function Clientes() {
       </div>
 
       {/* Modal para crear o editar cliente */}
-      {mostrarFormulario && (
+      {mostrarFormulario && esAdministrador && (
         <div className="modal-fondo">
           <div className="modal-contenido modal-cliente">
             <div className="modal-encabezado">
               <h3>
-                {clienteEditar !== null ? "Editar cliente" : "Nuevo cliente"}
+                {clienteEditar !== null
+                  ? "Editar cliente"
+                  : "Nuevo cliente"}
               </h3>
 
               <button
@@ -408,7 +495,7 @@ function Clientes() {
       )}
 
       {/* Modal para confirmar eliminación */}
-      {clienteEliminar !== null && (
+      {clienteEliminar !== null && esAdministrador && (
         <div className="modal-fondo">
           <div className="modal-contenido modal-confirmacion">
             <div className="modal-icono-eliminar">!</div>
@@ -416,8 +503,8 @@ function Clientes() {
             <h3>¿Eliminar cliente?</h3>
 
             <p>
-              ¿Estás seguro de que deseas eliminar este cliente? Esta acción no
-              se puede deshacer.
+              ¿Estás seguro de que deseas eliminar este cliente?
+              Esta acción no se puede deshacer.
             </p>
 
             <div className="modal-acciones">
@@ -441,6 +528,7 @@ function Clientes() {
         </div>
       )}
 
+      {/* Paginación */}
       {totalPaginas > 1 && (
         <div className="clientes-paginacion">
           <button

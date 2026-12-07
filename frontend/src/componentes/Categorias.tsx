@@ -7,8 +7,11 @@ import {
 } from "../servicios/categoria";
 import axios from "axios";
 import "../estilos/Categorias.css";
+import type { Usuario } from "../servicios/autenticacion";
 
-function Categorias() {
+function Categorias({ usuario }: { usuario: Usuario }) {
+  const esAdministrador = usuario.rol === "administrador";
+
   const [categorias, setCategorias] = useState<ICategoria[]>([]);
 
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
@@ -138,15 +141,25 @@ function Categorias() {
           <p>Administra las categorías de tus productos.</p>
         </div>
 
-        <button
-          className="btn-agregar-categoria"
-          onClick={() => {
-            setMensaje("");
-            setMostrarFormulario(true);
-          }}
+        <span
+          className="contenedor-boton-restringido"
+          title={
+            !esAdministrador
+              ? "No tienes permiso para realizar esta acción"
+              : "Crear nueva categoría"
+          }
         >
-          + Nueva categoría
-        </button>
+          <button
+            className="btn-agregar-categoria"
+            disabled={!esAdministrador}
+            onClick={() => {
+              setMensaje("");
+              setMostrarFormulario(true);
+            }}
+          >
+            + Nueva categoría
+          </button>
+        </span>
       </div>
 
       {mensaje && (
@@ -201,15 +214,25 @@ function Categorias() {
                   <td>{categoria.nombre}</td>
                   <td>{categoria.descripcion || "Sin descripción"}</td>
                   <td>
-                    <button
-                      className="btn-eliminar-categoria"
-                      onClick={() => {
-                        setMensaje("");
-                        setCategoriaEliminar(categoria.id_categoria);
-                      }}
+                    <span
+                      className="contenedor-boton-restringido"
+                      title={
+                        !esAdministrador
+                          ? "No tienes permiso para realizar esta acción"
+                          : "Eliminar categoría"
+                      }
                     >
-                      Eliminar
-                    </button>
+                      <button
+                        className="btn-eliminar-categoria"
+                        disabled={!esAdministrador}
+                        onClick={() => {
+                          setMensaje("");
+                          setCategoriaEliminar(categoria.id_categoria);
+                        }}
+                      >
+                        Eliminar
+                      </button>
+                    </span>
                   </td>
                 </tr>
               ))

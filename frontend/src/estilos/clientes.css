@@ -274,3 +274,16 @@
     gap: 10px;
   }
 }
+
+.contenedor-boton-restringido {
+  display: inline-flex;
+  cursor: not-allowed;
+}
+
+.btn-agregar-cliente:disabled,
+.btn-editar-cliente:disabled,
+.btn-eliminar-cliente:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}

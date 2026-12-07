@@ -232,3 +232,16 @@
         padding: 20px;
     }
 }
+
+.contenedor-boton-restringido {
+  display: inline-flex;
+  cursor: not-allowed;
+}
+
+.btn-agregar-producto:disabled,
+.btn-eliminar-producto:disabled,
+.btn-editar-producto:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}

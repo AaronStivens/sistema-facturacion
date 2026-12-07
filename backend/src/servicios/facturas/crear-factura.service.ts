@@ -8,7 +8,7 @@ import { IDetalle_ventas } from "../../../base-datos/interfaces/detalle_ventas.i
 import { GenerarFechaAleatoria } from "../../auxiliares/fecha_aleatoria";
 import { movimientoProducto } from "../../auxiliares/movimiento-producto";
 
-export async function crearFactura(body: CrearFacturaDTO) {
+export async function crearFactura(body: CrearFacturaDTO, usuarioid?:number) {
   //Validar que se reciban productos
   if (body.productos.length === 0)
     return {
@@ -72,7 +72,7 @@ export async function crearFactura(body: CrearFacturaDTO) {
     id_cliente: body.id_cliente,
     cliente_json: ClienteJson,
     id_usuario: body.id_usuario,
-    fecha: fechaAleatoria,
+    fecha: new Date(),
     subtotal: new Decimal(subtotalNeto ?? 0).toNumber(),
     descuento: new Decimal(Descuento ?? 0).toNumber(),
     impuesto: new Decimal(Impuestos ?? 0).toNumber(),
