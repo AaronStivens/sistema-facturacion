@@ -333,13 +333,7 @@ function Productos({ usuario }: ProductosProps) {
                             ? "No tienes permiso para realizar esta acción"
                             : "Próximamente"
                         }
-                      >
-                        <button
-                          className="btn-editar-producto"
-                          disabled
-                        >
-                          Editar
-                        </button>
+                      >                        
                       </span>
 
                       <span
