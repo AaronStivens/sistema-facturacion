@@ -161,7 +161,7 @@ function Facturas({ usuario }: Props) {
 
     // Cargar todas las facturas al abrir la vista
     useEffect(() => {
-        cargarFacturas();
+        void cargarFacturas();
     }, []);
 
     // Seleccionar o limpiar el rango de fechas

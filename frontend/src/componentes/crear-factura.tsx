@@ -66,7 +66,7 @@ function ModalNuevaFactura({ onCerrar, onFacturaCreada }: Props) {
       }
     }
 
-    cargarDatos();
+    void cargarDatos();
   }, []);
 
   function obtenerMensajeError(error: unknown, mensajePredeterminado: string) {

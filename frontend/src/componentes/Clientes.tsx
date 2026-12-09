@@ -58,7 +58,7 @@ function Clientes({ usuario }: ClientesProps) {
   }
 
   useEffect(() => {
-    cargarClientes();
+    void cargarClientes();
   }, []);
 
   function limpiarFormulario() {
@@ -126,10 +126,10 @@ function Clientes({ usuario }: ClientesProps) {
       return;
     }
 
-    if (
+   if (
       correo.trim() &&
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo.trim())
-    ) {
+      !/^[\w.%+-]+@[\w.-]+\.[A-Za-z]{2,}$/.test(correo.trim())
+    ){
       mostrarNotificacion(
         "Ingresa un correo electrónico válido.",
         "error"
@@ -412,8 +412,9 @@ function Clientes({ usuario }: ClientesProps) {
 
             <div className="cliente-formulario-grid">
               <div className="campo-cliente">
-                <label>Nombre *</label>
+                <label htmlFor="nombre-cliente">Nombre *</label>
                 <input
+                  id="nombre-cliente"
                   type="text"
                   value={nombre}
                   onChange={(e) => setNombre(e.target.value)}
@@ -423,8 +424,9 @@ function Clientes({ usuario }: ClientesProps) {
               </div>
 
               <div className="campo-cliente">
-                <label>Identificación</label>
+                <label htmlFor="identificacion-cliente">Identificación</label>
                 <input
+                  id="identificacion-cliente"
                   type="text"
                   value={identificacion}
                   onChange={(e) => setIdentificacion(e.target.value)}
@@ -434,8 +436,9 @@ function Clientes({ usuario }: ClientesProps) {
               </div>
 
               <div className="campo-cliente">
-                <label>Teléfono</label>
+                <label htmlFor="telefono-cliente">Teléfono</label>
                 <input
+                  id="telefono-cliente"
                   type="text"
                   value={telefono}
                   onChange={(e) => setTelefono(e.target.value)}
@@ -445,8 +448,9 @@ function Clientes({ usuario }: ClientesProps) {
               </div>
 
               <div className="campo-cliente">
-                <label>Correo electrónico</label>
+                <label htmlFor="correo-cliente">Correo electrónico</label>
                 <input
+                  id="correo-cliente"
                   type="email"
                   value={correo}
                   onChange={(e) => setCorreo(e.target.value)}
@@ -456,8 +460,9 @@ function Clientes({ usuario }: ClientesProps) {
               </div>
 
               <div className="campo-cliente campo-cliente-completo">
-                <label>Dirección</label>
+                <label htmlFor="direccion-cliente">Dirección</label>
                 <textarea
+                  id="direccion-cliente"
                   value={direccion}
                   onChange={(e) => setDireccion(e.target.value)}
                   placeholder="Dirección del cliente"
