@@ -185,8 +185,9 @@ export function prepararDatosModelo(
 }
 
 export function separarDatos(datos: DatosModelo[]): ConjuntoDatos {
-  // Obtener los periodos disponibles en orden cronológico
-  const periodos = [...new Set(datos.map((dato) => dato.periodo))].sort();
+  
+  const periodos = [...new Set(datos.map((dato) => dato.periodo))]
+  .sort((a, b) => a.localeCompare(b));
 
   if (periodos.length < 3) {
     throw new Error(

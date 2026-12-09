@@ -27,6 +27,7 @@ import analisisVentasRutas from "./rutas/analisis-ventas.ruta";
 import productosMasVendidosRutas from "./rutas/productos-mas-vendidos.ruta";
 
 const app = express();
+app.disable("x-powered-by");
 const PUERTO = process.env.PORT || 3000;
 
 const origenesPermitidos = [

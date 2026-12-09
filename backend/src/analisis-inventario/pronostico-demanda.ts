@@ -21,11 +21,10 @@ export function generarPronosticoDemanda(
             "No existe historial de ventas para generar el pronóstico"
         );
     }
-
-    // Obtener los periodos disponibles en orden cronológico
+    
     const periodos = [...new Set(
-        historial.map(registro => registro.periodo)
-    )].sort();
+    historial.map(registro => registro.periodo)
+)].sort((a, b) => a.localeCompare(b));
 
     if (periodos.length < 3) {
         throw new Error(
