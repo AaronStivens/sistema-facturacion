@@ -44,7 +44,7 @@ function Categorias({ usuario }: { usuario: Usuario }) {
   }
 
   useEffect(() => {
-    cargarCategorias();
+    void cargarCategorias();
   }, []);
 
   async function guardarCategoria() {
@@ -257,20 +257,24 @@ function Categorias({ usuario }: { usuario: Usuario }) {
               </button>
             </div>
 
-            <div className="campo-categoria">
-              <label>Nombre</label>
-              <input
-                type="text"
-                value={nombre}
-                onChange={(e) => setNombre(e.target.value)}
-                placeholder="Ej. Computadoras"
-                maxLength={100}
-              />
-            </div>
+           <div className="campo-categoria">
+            <label htmlFor="nombre-categoria">Nombre</label>
+
+            <input
+              id="nombre-categoria"
+              type="text"
+              value={nombre}
+              onChange={(e) => setNombre(e.target.value)}
+              placeholder="Ej. Computadoras"
+              maxLength={100}
+            />
+          </div>
 
             <div className="campo-categoria">
-              <label>Descripción</label>
+              <label htmlFor="descripcion-categoria">Descripción</label>
+
               <textarea
+                id="descripcion-categoria"
                 value={descripcion}
                 onChange={(e) => setDescripcion(e.target.value)}
                 placeholder="Descripción de la categoría"

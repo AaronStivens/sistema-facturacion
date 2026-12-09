@@ -84,9 +84,9 @@ function InteligenciaInventario() {
   }
 
   useEffect(() => {
-    cargarInteligencia();
-    cargarVentasMensuales();
-    cargarProductosMasVendidos();
+    void cargarInteligencia();
+    void cargarVentasMensuales();
+    void cargarProductosMasVendidos();
   }, []);
 
   if (cargando) {
@@ -124,9 +124,9 @@ function InteligenciaInventario() {
         <button
           className="inteligencia-btn-actualizar"
           onClick={() => {
-            cargarInteligencia();
-            cargarVentasMensuales();
-            cargarProductosMasVendidos();
+            void cargarInteligencia();
+            void cargarVentasMensuales();
+            void cargarProductosMasVendidos();
           }}
         >
           Actualizar datos
