@@ -73,8 +73,8 @@ function Productos({ usuario }: ProductosProps) {
   }
 
   useEffect(() => {
-    cargarProductos();
-    cargarCategorias();
+    void cargarProductos();
+    void cargarCategorias();
   }, []);
 
   function limpiarFormulario() {
@@ -388,8 +388,9 @@ function Productos({ usuario }: ProductosProps) {
 
             <div className="producto-formulario-grid">
               <div className="campo-producto">
-                <label>Código *</label>
+                <label htmlFor="codigo-producto">Código *</label>
                 <input
+                  id="codigo-producto"
                   type="text"
                   value={codigo}
                   onChange={(e) => setCodigo(e.target.value)}
@@ -399,8 +400,9 @@ function Productos({ usuario }: ProductosProps) {
               </div>
 
               <div className="campo-producto">
-                <label>Categoría *</label>
+                <label htmlFor="categoria-producto">Categoría *</label>
                 <select
+                  id="categoria-producto"
                   value={id_categoria}
                   onChange={(e) => setIdCategoria(e.target.value)}
                 >
@@ -420,8 +422,9 @@ function Productos({ usuario }: ProductosProps) {
               </div>
 
               <div className="campo-producto campo-producto-completo">
-                <label>Nombre *</label>
+                <label htmlFor="nombre-producto">Nombre *</label>
                 <input
+                  id="nombre-producto"
                   type="text"
                   value={nombre}
                   onChange={(e) => setNombre(e.target.value)}
@@ -431,8 +434,9 @@ function Productos({ usuario }: ProductosProps) {
               </div>
 
               <div className="campo-producto campo-producto-completo">
-                <label>Descripción</label>
+                <label htmlFor="descripcion-producto">Descripción</label>
                 <textarea
+                  id="descripcion-producto"
                   value={descripcion}
                   onChange={(e) => setDescripcion(e.target.value)}
                   placeholder="Descripción del producto"
@@ -440,8 +444,9 @@ function Productos({ usuario }: ProductosProps) {
               </div>
 
               <div className="campo-producto">
-                <label>Precio *</label>
+                <label htmlFor="precio-producto">Precio *</label>
                 <input
+                  id="precio-producto"
                   type="number"
                   min="0"
                   step="0.01"
@@ -452,8 +457,9 @@ function Productos({ usuario }: ProductosProps) {
               </div>
 
               <div className="campo-producto">
-                <label>Costo *</label>
+                <label htmlFor="costo-producto">Costo *</label>
                 <input
+                  id="costo-producto"
                   type="number"
                   min="0"
                   step="0.01"
@@ -464,8 +470,9 @@ function Productos({ usuario }: ProductosProps) {
               </div>
 
               <div className="campo-producto">
-                <label>Existencia *</label>
+                <label htmlFor="existencia-producto">Existencia *</label>
                 <input
+                  id="existencia-producto"
                   type="number"
                   min="0"
                   step="1"

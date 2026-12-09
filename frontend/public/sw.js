@@ -1,4 +1,3 @@
-
 const CACHE_NAME = "smarty-market-v1";
 
 const ARCHIVOS_CACHE = [
@@ -9,7 +8,7 @@ const ARCHIVOS_CACHE = [
   "/icons/icon-192.png",
   "/icons/icon-512.png",
   "/icons/icon-512-maskable.png",
-  "/apple-touch-icon.png"
+  "/apple-touch-icon.png",
 ];
 
 // Instalación
@@ -17,7 +16,7 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       return cache.addAll(ARCHIVOS_CACHE);
-    })
+    }),
   );
 
   self.skipWaiting();
@@ -30,9 +29,9 @@ self.addEventListener("activate", (event) => {
       return Promise.all(
         nombres
           .filter((nombre) => nombre !== CACHE_NAME)
-          .map((nombre) => caches.delete(nombre))
+          .map((nombre) => caches.delete(nombre)),
       );
-    })
+    }),
   );
 
   self.clients.claim();
@@ -55,9 +54,12 @@ self.addEventListener("fetch", (event) => {
         if (respuesta.ok) {
           const copia = respuesta.clone();
 
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(solicitud, copia);
-          });
+          caches
+            .open(CACHE_NAME)
+            .then((cache) => cache.put(solicitud, copia))
+            .catch((error) => {
+              console.error("Error al guardar el recurso en caché:", error);
+            });
         }
 
         return respuesta;
@@ -75,8 +77,8 @@ self.addEventListener("fetch", (event) => {
 
         return new Response("Recurso no disponible sin conexión", {
           status: 503,
-          headers: { "Content-Type": "text/plain" }
+          headers: { "Content-Type": "text/plain" },
         });
-      })
+      }),
   );
 });
