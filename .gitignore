@@ -11,9 +11,6 @@ node_modules/
 dist/
 build/
 
-# Pruebas
-coverage/
-
 # Logs
 *.log
 npm-debug.log*
