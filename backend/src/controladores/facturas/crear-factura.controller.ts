@@ -13,13 +13,8 @@ export async function crearFacturaController(
             mensaje: "No se pudo identificar al usuario autenticado."
         });
     }
-
-    const datosFactura: CrearFacturaDTO = {
-        ...req.body,
-        id_usuario: req.usuario.id_usuario
-    };
-
-    const resultado = await crearFactura(datosFactura);
+       
+    const resultado = await crearFactura(req.body, req.usuario.id_usuario, req.usuario.rol);
 
     res.status(resultado.status).json({
         mensaje: resultado.message,

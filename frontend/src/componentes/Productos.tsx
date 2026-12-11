@@ -16,7 +16,7 @@ interface ProductosProps {
 }
 
 function Productos({ usuario }: ProductosProps) {
-  const esAdministrador = usuario.rol === "administrador";
+  const esAdministrador = usuario.rol === "administrador" || usuario.rol === "demo";
 
   const [productos, setProductos] = useState<IProducto[]>([]);
   const [categorias, setCategorias] = useState<ICategoria[]>([]);
@@ -333,13 +333,7 @@ function Productos({ usuario }: ProductosProps) {
                             ? "No tienes permiso para realizar esta acción"
                             : "Próximamente"
                         }
-                      >
-                        <button
-                          className="btn-editar-producto"
-                          disabled
-                        >
-                          Editar
-                        </button>
+                      >                      
                       </span>
 
                       <span

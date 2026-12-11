@@ -1,7 +1,7 @@
 import { Response, NextFunction } from "express";
 import { SolicitudAutenticada } from "./autenticador"
 
-type Rol = "administrador" | "vendedor";
+type Rol = "administrador" | "vendedor" | "demo";
 
 export function autorizarRol(...rolesPermitidos: Rol[]) {
     return (
@@ -14,7 +14,7 @@ export function autorizarRol(...rolesPermitidos: Rol[]) {
                 mensaje: "Debes iniciar sesión para realizar esta operación."
             });
         }
-
+        
         if (!rolesPermitidos.includes(req.usuario.rol)) {
             return res.status(403).json({
                 mensaje: "No tienes permisos para realizar esta operación."

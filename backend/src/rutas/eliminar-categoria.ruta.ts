@@ -35,7 +35,7 @@ const router = Router();
 router.delete(
   "/eliminar",
   autenticar,
-  autorizarRol("administrador"),
+  autorizarRol("administrador","demo"),
   EliminarCategoriaControlador,
 );
 

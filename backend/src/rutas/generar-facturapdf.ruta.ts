@@ -49,6 +49,6 @@ const router = Router();
  *         description: Error interno del servidor.
  */
 
-router.get("/:idFactura/pdf", autenticar,autorizarRol("administrador","vendedor"),generarFacturaPDFControlador);
+router.get("/:idFactura/pdf", autenticar,autorizarRol("administrador","vendedor","demo"),generarFacturaPDFControlador);
 
 export default router;

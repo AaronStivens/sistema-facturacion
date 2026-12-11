@@ -22,8 +22,7 @@ export async function anularFactura(idFactura: number) {
   const InfoDetalle = await conexion
   .from<IDetalle_ventas>("detalle_venta")
   .where("id_venta", idFactura)
-  .select("id_producto","cantidad");
-  console.log('InfoDetalle: ', InfoDetalle);
+  .select("id_producto","cantidad");  
 
   await movimientoProducto(
     InfoDetalle.map((item) => ({
@@ -32,6 +31,11 @@ export async function anularFactura(idFactura: number) {
     })),
     { tipo: "aumento" },
   );
+
+  const EliminarDetalleFactura = await conexion
+    .from<IDetalle_ventas>("detalle_venta")
+    .where("id_venta", idFactura)
+    .del();
 
   return { status: 200, message: "Factura anulada correctamente" };
 }

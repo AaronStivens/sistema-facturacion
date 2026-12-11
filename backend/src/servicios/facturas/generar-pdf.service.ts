@@ -1,3 +1,4 @@
+
 import { Decimal } from "decimal.js";
 import conexion from "../../../base-datos/conexion";
 import { IVentas } from "../../../base-datos/interfaces/ventas.interface";
@@ -11,6 +12,7 @@ export async function generarFacturaPDF(
   idFactura: number,
   formato: FormatoPDF,
 ): Promise<Uint8Array> {
+
   const factura = await conexion
     .from<IVentas>("ventas")
     .where("id_venta", idFactura)
@@ -25,18 +27,14 @@ export async function generarFacturaPDF(
     .where("id_venta", idFactura)
     .select("*");
 
-  if (detalles.length === 0) {
-    throw new Error("La factura no tiene detalles registrados");
-  }
-
   const datosPDF = {
     numero_factura: factura.numero_factura,
-
     fecha: new Date(factura.fecha).toLocaleDateString("es-HN"),
-
     metodo_pago: factura.metodo_pago,
-
     cliente: factura.cliente_json,
+
+    // La propiedad anulada pertenece a la factura.
+    anulada: factura.estado === "anulada",
 
     productos: detalles.map((item) => ({
       codigo: item.id_producto,
@@ -51,6 +49,16 @@ export async function generarFacturaPDF(
     impuesto: formatearNumero(factura.impuesto ?? 0),
     total: formatearNumero(factura.total ?? 0),
   };
+
+    if (detalles.length === 0) {
+      datosPDF.total = new Decimal(0).toFixed(2);
+      datosPDF.subtotal = new Decimal(0).toFixed(2);
+      datosPDF.impuesto = new Decimal(0).toFixed(2);
+      datosPDF.descuento = new Decimal(0).toFixed(2);
+    
+    //throw new Error("La factura no tiene detalles registrados");
+  }
+
   const plantilla =
     formato === "carta"
       ? "../../plantillas/factura-carta.html"
@@ -71,6 +79,6 @@ export async function generarFacturaPDF(
             derecho: "3mm",
           },
         };
-  
+
   return await generarPDF(plantilla, datosPDF, opciones);
 }

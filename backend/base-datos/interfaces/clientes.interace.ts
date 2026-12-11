@@ -8,4 +8,5 @@ export interface ICliente {
   direccion: string;
   activo?: boolean;
   fecha_creacion: Date;
+  es_demo?:number;
 }

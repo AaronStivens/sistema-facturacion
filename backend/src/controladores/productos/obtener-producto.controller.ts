@@ -1,18 +1,20 @@
 import { Request, Response } from "express";
 import { ObtenerProductos } from "../../servicios/producto/obtener-producto.service";
+import { SolicitudAutenticada } from "../../../middleware/autenticador";
 
 export async function ObtenerProductosController(
-  req: Request<{}, {}, {}, { idproducto?: number }>,
+  req: SolicitudAutenticada,
   res: Response,
 ) {
   try {
-    const ObtenerProducto = await ObtenerProductos(
+    const productos = await ObtenerProductos(
       req.query.idproducto ? Number(req.query.idproducto) : undefined,
+      req.usuario?.rol,
     );
 
     res.status(200).json({
       mensaje: "Productos obtenidos correctamente",
-      datos: ObtenerProducto,
+      datos: productos,
     });
   } catch (error) {
     console.log("Error al obtener productos:", error);

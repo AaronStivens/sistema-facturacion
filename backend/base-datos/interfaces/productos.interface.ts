@@ -8,4 +8,5 @@ precio: number;
 costo: number;
 existencia: number;
 fecha_creacion: Date;
+es_demo?: number;
 }

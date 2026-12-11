@@ -32,6 +32,6 @@ const router = Router();
  */
 
 
-router.post("/obtener", autenticar,autorizarRol("administrador","vendedor"),obtenerFacturasController);
+router.post("/obtener", autenticar,autorizarRol("administrador","vendedor","demo"),obtenerFacturasController);
 
 export default router;

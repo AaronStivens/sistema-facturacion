@@ -8,7 +8,12 @@ import { IDetalle_ventas } from "../../../base-datos/interfaces/detalle_ventas.i
 import { GenerarFechaAleatoria } from "../../auxiliares/fecha_aleatoria";
 import { movimientoProducto } from "../../auxiliares/movimiento-producto";
 
-export async function crearFactura(body: CrearFacturaDTO, usuarioid?:number) {
+export async function crearFactura(
+  body: CrearFacturaDTO,
+  id_usuario: number,
+  usuariorol: string
+) {  
+
   //Validar que se reciban productos
   if (body.productos.length === 0)
     return {
@@ -71,13 +76,14 @@ export async function crearFactura(body: CrearFacturaDTO, usuarioid?:number) {
     numero_factura: await generarNumeroFactura(),
     id_cliente: body.id_cliente,
     cliente_json: ClienteJson,
-    id_usuario: body.id_usuario,
+    id_usuario: id_usuario,
     fecha: new Date(),
     subtotal: new Decimal(subtotalNeto ?? 0).toNumber(),
     descuento: new Decimal(Descuento ?? 0).toNumber(),
     impuesto: new Decimal(Impuestos ?? 0).toNumber(),
     total: new Decimal(Total ?? 0).toNumber(),
     metodo_pago: body.metodo_pago,
+    es_demo: usuariorol === "demo" ? 1 : 0,
   };
 
   const FacturaID = await conexion.from<IVentas>("ventas").insert(NuevaFactura);
@@ -92,8 +98,7 @@ export async function crearFactura(body: CrearFacturaDTO, usuarioid?:number) {
     .from<IDetalle_ventas>("detalle_venta")
     .insert(DetallesFactura);
 
-
-    // Actualizar existencia de productos
+  // Actualizar existencia de productos
   await movimientoProducto(
     Productos.map((producto) => ({
       id_producto: producto.id_producto,
@@ -102,7 +107,7 @@ export async function crearFactura(body: CrearFacturaDTO, usuarioid?:number) {
     { tipo: "disminucion" },
   );
 
- return {
+  return {
     status: 200,
     message: "Factura creada con exito",
     Datos: FacturaID[0],
@@ -110,5 +115,5 @@ export async function crearFactura(body: CrearFacturaDTO, usuarioid?:number) {
     descuento: NuevaFactura.descuento,
     impuesto: NuevaFactura.impuesto,
     total: NuevaFactura.total,
-};
+  };
 }

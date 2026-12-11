@@ -1,13 +1,14 @@
 import { Request, Response } from "express";
-import { CrearClienteDTO } from "../../DTO/crear-cliente.dto";
 import { crearCliente } from "../../servicios/cliente/crear-cliente.service";
+import { SolicitudAutenticada } from "../../../middleware/autenticador";
 
 export async function crearClienteController(
-  req: Request<{}, {}, CrearClienteDTO>,
+  req: SolicitudAutenticada,
   res: Response,
 ) {
   try {
-    const Cliente = await crearCliente(req.body);
+    const Cliente = await crearCliente(req.body, req.usuario?.rol);
+
     res.status(201).json({
       mensaje: "Cliente creado correctamente",
       datos: Cliente,
