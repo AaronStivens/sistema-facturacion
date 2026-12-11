@@ -10,7 +10,7 @@ import "../estilos/Categorias.css";
 import type { Usuario } from "../servicios/autenticacion";
 
 function Categorias({ usuario }: { usuario: Usuario }) {
-  const esAdministrador = usuario.rol === "administrador";
+  const esAdministrador = usuario.rol === "administrador" || usuario.rol === "demo";
 
   const [categorias, setCategorias] = useState<ICategoria[]>([]);
 

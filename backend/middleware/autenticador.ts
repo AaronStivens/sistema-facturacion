@@ -3,7 +3,7 @@ import jwt from "jsonwebtoken";
 
 export interface DatosToken {
     id_usuario: number;
-    rol: "administrador" | "vendedor";
+    rol: "administrador" | "vendedor" | "demo";
 }
 
 export interface SolicitudAutenticada extends Request {
@@ -36,7 +36,7 @@ export function autenticar(
         if (
             typeof datos === "string" ||
             typeof datos.id_usuario !== "number" ||
-            !["administrador", "vendedor"].includes(datos.rol as string)
+            !["administrador", "vendedor", "demo"].includes(datos.rol as string)
         ) {
             return res.status(401).json({
                 mensaje: "El token de autenticación no es válido."

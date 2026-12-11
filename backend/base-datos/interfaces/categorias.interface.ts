@@ -4,4 +4,5 @@ export interface ICategoria {
   descripcion: string;
   activo?: boolean;
   fecha_creacion?: Date;
+  es_demo?: number;
 }

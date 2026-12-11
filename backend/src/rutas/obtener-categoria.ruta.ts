@@ -33,6 +33,6 @@ const router = Router();
  *         description: Error interno del servidor.
  */
 
-router.get("/obtener", autenticar,autorizarRol("administrador","vendedor"),ObtenerCategoriasControlador);
+router.get("/obtener", autenticar,autorizarRol("administrador","vendedor","demo"),ObtenerCategoriasControlador);
 
 export default router;

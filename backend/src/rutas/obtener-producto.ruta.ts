@@ -34,6 +34,6 @@ const router = Router();
  */
 
 
-router.get("/obtener", autenticar,autorizarRol("administrador","vendedor"),ObtenerProductosController);
+router.get("/obtener", autenticar,autorizarRol("administrador","vendedor","demo"),ObtenerProductosController);
 
 export default router;

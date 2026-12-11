@@ -28,6 +28,6 @@ const router = Router();
  *       500:
  *         description: Error interno del servidor.
  */
-router.post("/crear", autenticar,autorizarRol("administrador"),crearProductoControlador);
+router.post("/crear", autenticar,autorizarRol("administrador","demo"),crearProductoControlador);
 
 export default router;

@@ -32,6 +32,6 @@ const router = Router();
  *         description: Error interno del servidor.
  */
 
-router.delete("/eliminar", autenticar,autorizarRol("administrador"),anularFacturaController);
+router.delete("/eliminar", autenticar,autorizarRol("administrador","demo"),anularFacturaController);
 
 export default router;

@@ -5,7 +5,7 @@ export interface Usuario {
     id_usuario: number;
     nombre: string;
     correo: string;
-    rol: "administrador" | "vendedor";
+    rol: "administrador" | "vendedor" | "demo";
 }
 
 interface RespuestaLogin {

@@ -25,6 +25,6 @@ const router = Router();
  *       500:
  *         description: Error interno del servidor.
  */
-router.put("/editar", autenticar,autorizarRol("administrador"), editarClientecontroller);
+router.put("/editar", autenticar,autorizarRol("administrador","demo"), editarClientecontroller);
 
 export default router;
