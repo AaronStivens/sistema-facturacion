@@ -16,7 +16,7 @@ interface ClientesProps {
 }
 
 function Clientes({ usuario }: ClientesProps) {
-  const esAdministrador = usuario.rol === "administrador";
+  const esAdministrador = usuario.rol === "administrador" || usuario.rol === "demo";
 
   const [clientes, setClientes] = useState<ICliente[]>([]);
 
