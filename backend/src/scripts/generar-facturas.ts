@@ -67,7 +67,7 @@ async function GenerarHistoricoFacturas() {
         };
 
         try {
-            const resultado = await crearFactura(DatosFactura);
+            const resultado = await crearFactura(DatosFactura, Usuario.id_usuario, Usuario.rol);
 
             if (resultado.status === 200) {
                 exitosas++;

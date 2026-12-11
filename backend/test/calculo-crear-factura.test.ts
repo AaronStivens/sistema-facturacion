@@ -90,7 +90,7 @@ describe("Pruebas de cálculo en facturación", () => {
       ],
     };
 
-    await crearFactura(body as any);
+    await crearFactura(body as any,1,"administrador");
 
     // Verificar los cálculos realizados
     expect(insertarFactura).toHaveBeenCalledWith(
