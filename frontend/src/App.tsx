@@ -10,6 +10,20 @@ import InteligenciaInventario from "./paginas/analisis-inventario";
 import NoEncontrado from "./paginas/NoEncontrado";
 
 import type { Usuario } from "./servicios/autenticacion";
+function Presentacion() {
+  return (
+    <iframe
+      src="/presentacion.html"
+      title="Presentación del Sistema de Facturación"
+      style={{
+        width: "100%",
+        height: "100vh",
+        border: "none",
+        display: "block",
+      }}
+    />
+  );
+}
 
 function App() {
   const [usuario, setUsuario] = useState<Usuario | null>(() => {
@@ -40,8 +54,9 @@ function App() {
   };
 
   return (
-    <BrowserRouter>
+    <BrowserRouter>    
       <Routes>
+        <Route path="/presentacion" element={<Presentacion />} />
         {/* Ruta de inicio de sesión */}
         <Route
           path="/login"
@@ -92,9 +107,10 @@ function App() {
           path="*"
           element={<NoEncontrado autenticado={Boolean(usuario)} />}
         />
-      </Routes>
+      </Routes>    
     </BrowserRouter>
   );
 }
+
 
 export default App;
