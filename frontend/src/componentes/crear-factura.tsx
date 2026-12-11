@@ -194,6 +194,12 @@ function ModalNuevaFactura({ onCerrar, onFacturaCreada }: Props) {
   }
 
   async function guardarFactura() {
+
+    if (!clienteSeleccionado) {
+      setMensaje("Debes seleccionar un cliente para registrar la factura.");
+      return;
+    }
+
     if (detalles.length === 0) {
       setMensaje("Agrega al menos un producto a la factura.");
       return;
@@ -231,15 +237,15 @@ function ModalNuevaFactura({ onCerrar, onFacturaCreada }: Props) {
         Descuento: porcentajeDescuento.toNumber(),
         Impuesto: porcentajeImpuesto.dividedBy(100).toNumber(),
         id_cliente: clienteSeleccionado ? Number(clienteSeleccionado) : null,
-        productos: productosFactura,        
+        productos: productosFactura,
       });
-      
-      const idFactura = Number(respuesta.datos);      
 
-        await onFacturaCreada(
-          idFactura,
-          respuesta?.mensaje || "¡Factura creada con éxito!"
-        );
+      const idFactura = Number(respuesta.datos);
+
+      await onFacturaCreada(
+        idFactura,
+        respuesta?.mensaje || "¡Factura creada con éxito!"
+      );
     } catch (error) {
       console.error("Error al crear factura:", error);
 
@@ -302,7 +308,7 @@ function ModalNuevaFactura({ onCerrar, onFacturaCreada }: Props) {
                   onChange={(e) => setClienteSeleccionado(e.target.value)}
                   disabled={procesando}
                 >
-                  <option value="">Consumidor final</option>
+                  <option value="">Selecciona un cliente</option>
 
                   {clientes.map((cliente) => (
                     <option key={cliente.id_cliente} value={cliente.id_cliente}>

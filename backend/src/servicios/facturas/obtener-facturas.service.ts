@@ -5,11 +5,15 @@ import { ObtenerFacturasDTO } from "../../DTO/obtener-facturas.dto";
 
 export async function obtenerFacturas(
   body: ObtenerFacturasDTO,
+  usuariorol?: string
 ): Promise<IVentas | IVentas[]> {
+
   if (body.idFactura !== undefined) {
+
     const factura = await conexion
       .from<IVentas>("ventas")
       .where("id_venta", body.idFactura)
+      .andWhere("es_demo", usuariorol === "demo" ? 1 : 0)
       .andWhere((builder) => {
         if (body.fechainicio) {
           builder.andWhere("fecha", ">=", body.fechainicio);
@@ -35,6 +39,7 @@ export async function obtenerFacturas(
 
   const facturas = await conexion
     .from<IVentas>("ventas")
+    .andWhere("es_demo", usuariorol === "demo" ? 1 : 0)
     .andWhere((builder) => {
       if (body.fechainicio) {
         builder.andWhere("fecha", ">=", body.fechainicio);

@@ -1,13 +1,14 @@
 import { Request, Response } from "express";
 import { obtenerFacturas } from "../../servicios/facturas/obtener-facturas.service";
 import { ObtenerFacturasDTO } from "../../DTO/obtener-facturas.dto";
+import { SolicitudAutenticada } from "../../../middleware/autenticador";
 
 export async function obtenerFacturasController(
-    req:Request <ObtenerFacturasDTO>,
+    req:SolicitudAutenticada,
     res:Response
 ){
     try {
-        const Facturas = await obtenerFacturas(req.body)
+        const Facturas = await obtenerFacturas(req.body, req.usuario?.rol);
 
         res.status(200).json({
             mensaje: "Facturas obtenidas correctamente",

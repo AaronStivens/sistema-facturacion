@@ -22,7 +22,7 @@ interface Props {
 }
 
 function Facturas({ usuario }: Props) {
-    const esAdministrador = usuario.rol === "administrador";
+    const esAdministrador = usuario.rol === "administrador" || usuario.rol === "demo";
 
     const [facturas, setFacturas] = useState<IFactura[]>([]);
     const [paginaActual, setPaginaActual] = useState(1);
@@ -365,8 +365,7 @@ function Facturas({ usuario }: Props) {
                                     </td>
 
                                     <td>
-                                        {factura.cliente_json?.nombre ||
-                                            "Consumidor final"}
+                                        {factura.cliente_json?.nombre}
                                     </td>
 
                                     <td>

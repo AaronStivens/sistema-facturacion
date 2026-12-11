@@ -20,4 +20,5 @@ total: number
 metodo_pago: string
 estado?: string
 cliente_json:IClienteJson
+es_demo?: number
 }

@@ -1,3 +1,4 @@
+
 import { Decimal } from "decimal.js";
 import conexion from "../../../base-datos/conexion";
 import { IVentas } from "../../../base-datos/interfaces/ventas.interface";
@@ -11,6 +12,7 @@ export async function generarFacturaPDF(
   idFactura: number,
   formato: FormatoPDF,
 ): Promise<Uint8Array> {
+
   const factura = await conexion
     .from<IVentas>("ventas")
     .where("id_venta", idFactura)
@@ -31,12 +33,12 @@ export async function generarFacturaPDF(
 
   const datosPDF = {
     numero_factura: factura.numero_factura,
-
     fecha: new Date(factura.fecha).toLocaleDateString("es-HN"),
-
     metodo_pago: factura.metodo_pago,
-
     cliente: factura.cliente_json,
+
+    // La propiedad anulada pertenece a la factura.
+    anulada: factura.estado === "anulada",
 
     productos: detalles.map((item) => ({
       codigo: item.id_producto,
@@ -51,6 +53,7 @@ export async function generarFacturaPDF(
     impuesto: formatearNumero(factura.impuesto ?? 0),
     total: formatearNumero(factura.total ?? 0),
   };
+
   const plantilla =
     formato === "carta"
       ? "../../plantillas/factura-carta.html"
@@ -71,6 +74,6 @@ export async function generarFacturaPDF(
             derecho: "3mm",
           },
         };
-  
+
   return await generarPDF(plantilla, datosPDF, opciones);
 }

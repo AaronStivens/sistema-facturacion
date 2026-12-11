@@ -1,9 +1,7 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-
     <title>Factura {{numero_factura}}</title>
 
     <style>
@@ -12,105 +10,339 @@
             margin: 12mm;
         }
 
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
+            font-family: Arial, Helvetica, sans-serif;
             color: #1e293b;
             font-size: 12px;
+            margin: 0;
+            position: relative;
+            background: #fff;
         }
+
+        .factura {
+            position: relative;
+            min-height: 250mm;
+            overflow: hidden;
+        }
+
+        /* MARCA DE AGUA */
+
+      .marca-agua {
+    display: none;
+}
+
+.anulada .marca-agua {
+    display: block;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    color: rgba(220, 38, 38, 0.16);
+    font-size: 115px;
+    font-weight: 900;
+    letter-spacing: 8px;
+    white-space: nowrap;
+    z-index: 10;
+    pointer-events: none;
+    width: 100%;
+    text-align: center;
+}
+
+        /* ENCABEZADO */
 
         .encabezado {
-            display: flex;
-            justify-content: space-between;
-            border-bottom: 3px solid #2563eb;
-            padding-bottom: 15px;
-        }
-
-        h1, h3 {
-            color: #1e40af;
-        }
-
-        .cliente {
-            margin-top: 20px;
-            padding: 15px;
-            background: #f1f5f9;
-            border-radius: 6px;
-        }
-
-        table {
+            display: table;
             width: 100%;
-            border-collapse: collapse;
-            margin-top: 25px;
+            padding-bottom: 20px;
+            border-bottom: 4px solid #2563eb;
         }
 
-        th {
-            background: #1e40af;
-            color: white;
+        .empresa,
+        .datos-factura {
+            display: table-cell;
+            vertical-align: middle;
+            width: 50%;
         }
 
-        th, td {
-            padding: 10px;
-            border: 1px solid #cbd5e1;
+        .empresa h1 {
+            color: #1e40af;
+            font-size: 25px;
+            margin: 0 0 7px;
         }
 
-        .derecha {
+        .empresa p {
+            margin: 4px 0;
+            color: #64748b;
+        }
+
+        .datos-factura {
             text-align: right;
         }
 
+        .datos-factura h2 {
+            color: #1e40af;
+            font-size: 27px;
+            margin: 0 0 10px;
+            letter-spacing: 2px;
+        }
+
+        .datos-factura p {
+            margin: 5px 0;
+        }
+
+        .numero {
+            color: #2563eb;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        /* INFORMACIÓN DEL CLIENTE */
+
+        .cliente {
+            margin-top: 22px;
+            background: #f1f5f9;
+            border-left: 4px solid #2563eb;
+            border-radius: 5px;
+            padding: 15px 18px;
+        }
+
+        .titulo-seccion {
+            color: #1e40af;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0 0 13px;
+        }
+
+        .cliente-grid {
+            width: 100%;
+        }
+
+        .cliente-grid td {
+            padding: 5px 8px 5px 0;
+            border: none;
+            vertical-align: top;
+        }
+
+        .etiqueta {
+            color: #64748b;
+            font-size: 10px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .valor {
+            font-weight: bold;
+            color: #1e293b;
+        }
+
+        /* TABLA DE PRODUCTOS */
+
+        .productos {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 28px;
+        }
+
+        .productos th {
+            background: #1e40af;
+            color: #fff;
+            padding: 12px 9px;
+            text-align: left;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .productos td {
+            padding: 12px 9px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 11px;
+        }
+
+        .productos tbody tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .productos tbody tr {
+            page-break-inside: avoid;
+        }
+
+        .derecha {
+            text-align: right !important;
+        }
+
+        .centro {
+            text-align: center !important;
+        }
+
+        /* RESUMEN */
+
         .resumen {
-            width: 280px;
+            width: 290px;
             margin: 25px 0 0 auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 12px;
         }
 
         .fila {
             display: flex;
             justify-content: space-between;
-            padding: 8px;
+            padding: 8px 5px;
+            font-size: 12px;
         }
 
-        .total {
+        .fila span {
+            text-align: right;
+        }
+
+        .fila.total {
             background: #1e40af;
             color: white;
+            padding: 13px 10px;
+            margin-top: 8px;
+            border-radius: 4px;
             font-size: 16px;
             font-weight: bold;
+        }
+
+        /* PIE DE FACTURA */
+
+        .footer {
+            margin-top: 55px;
+            padding-top: 15px;
+            border-top: 1px solid #cbd5e1;
+            text-align: center;
+        }
+
+        .footer strong {
+            color: #1e40af;
+            font-size: 14px;
+        }
+
+        .footer p {
+            color: #64748b;
+            margin: 6px 0;
+            font-size: 10px;
+        }
+
+        .estado-anulada {
+            display: none;
+        }
+
+        .anulada .estado-anulada {
+            display: block;
+            color: #dc2626;
+            font-weight: bold;
+            text-align: center;
+            font-size: 12px;
+            margin-top: 15px;
+            letter-spacing: 1px;
+        }
+
+        @media print {
+            .factura {
+                overflow: visible;
+            }
+
+            .marca-agua {
+                position: fixed;
+            }
+
+            .productos thead {
+                display: table-header-group;
+            }
+
+            .resumen,
+            .cliente {
+                page-break-inside: avoid;
+            }
         }
     </style>
 </head>
 
 <body>
 
+<div class="factura {{#if anulada}}anulada{{/if}}">
+    
+    <div class="marca-agua">ANULADA</div>
+
+    <!-- ENCABEZADO -->
     <header class="encabezado">
-        <div>
-            <h1>Sistema de Facturación</h1>
+
+        <div class="empresa">
+            <h1>Smarty Market HN</h1>
             <p>Venta de artículos tecnológicos</p>
             <p>Honduras</p>
         </div>
 
-        <div>
+        <div class="datos-factura">
             <h2>FACTURA</h2>
-            <p><strong>Número:</strong> {{numero_factura}}</p>
+            <p><strong>N.º de factura:</strong></p>
+            <p class="numero">{{numero_factura}}</p>
             <p><strong>Fecha:</strong> {{fecha}}</p>
             <p><strong>Método de pago:</strong> {{metodo_pago}}</p>
         </div>
+
     </header>
 
+    <!-- CLIENTE -->
     <section class="cliente">
-        <h3>Información del cliente</h3>
 
-        <p><strong>Nombre:</strong> {{cliente.nombre}}</p>
-        <p><strong>Identificación:</strong> {{cliente.identificacion}}</p>
-        <p><strong>Teléfono:</strong> {{cliente.telefono}}</p>
-        <p><strong>Correo:</strong> {{cliente.correo}}</p>
-        <p><strong>Dirección:</strong> {{cliente.direccion}}</p>
+        <h3 class="titulo-seccion">Información del cliente</h3>
+
+        <table class="cliente-grid">
+            <tr>
+                <td>
+                    <span class="etiqueta">Nombre completo</span>
+                    <span class="valor">{{cliente.nombre}}</span>
+                </td>
+
+                <td>
+                    <span class="etiqueta">Identificación</span>
+                    <span class="valor">{{cliente.identificacion}}</span>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <span class="etiqueta">Teléfono</span>
+                    <span class="valor">{{cliente.telefono}}</span>
+                </td>
+
+                <td>
+                    <span class="etiqueta">Correo electrónico</span>
+                    <span class="valor">{{cliente.correo}}</span>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <span class="etiqueta">Dirección</span>
+                    <span class="valor">{{cliente.direccion}}</span>
+                </td>
+            </tr>
+        </table>
+
     </section>
 
-    <table>
+    <!-- PRODUCTOS -->
+    <table class="productos">
+
         <thead>
             <tr>
-                <th>Código</th>
-                <th>Producto</th>
-                <th>Cantidad</th>
-                <th>Precio unitario</th>
-                <th>Subtotal</th>
+                <th style="width: 15%">Código</th>
+                <th style="width: 35%">Producto</th>
+                <th class="centro" style="width: 12%">Cantidad</th>
+                <th class="derecha" style="width: 19%">Precio unitario</th>
+                <th class="derecha" style="width: 19%">Subtotal</th>
             </tr>
         </thead>
 
@@ -118,15 +350,17 @@
             {{#each productos}}
             <tr>
                 <td>{{codigo}}</td>
-                <td>{{nombre_producto}}</td>
-                <td>{{cantidad}}</td>
+                <td><strong>{{nombre_producto}}</strong></td>
+                <td class="centro">{{cantidad}}</td>
                 <td class="derecha">L. {{precio_unitario}}</td>
                 <td class="derecha">L. {{subtotal}}</td>
             </tr>
             {{/each}}
         </tbody>
+
     </table>
 
+    <!-- RESUMEN -->
     <section class="resumen">
 
         <div class="fila">
@@ -145,15 +379,28 @@
         </div>
 
         <div class="fila total">
-            <strong>Total:</strong>
+            <strong>TOTAL:</strong>
             <span>L. {{total}}</span>
         </div>
 
     </section>
 
-    <footer>
-        <p>¡Gracias por su compra!</p>
+    <!-- ESTADO -->
+    <div class="estado-anulada">
+        ESTA FACTURA SE ENCUENTRA ANULADA
+    </div>
+
+    <!-- PIE -->
+    <footer class="footer">
+
+        <strong>¡Gracias por su compra!</strong>
+
+        <p>
+            En Smarty Market HN agradecemos su preferencia.
+        </p>        
     </footer>
+
+</div>
 
 </body>
 </html>
