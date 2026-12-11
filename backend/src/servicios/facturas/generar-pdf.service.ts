@@ -27,10 +27,6 @@ export async function generarFacturaPDF(
     .where("id_venta", idFactura)
     .select("*");
 
-  if (detalles.length === 0) {
-    throw new Error("La factura no tiene detalles registrados");
-  }
-
   const datosPDF = {
     numero_factura: factura.numero_factura,
     fecha: new Date(factura.fecha).toLocaleDateString("es-HN"),
@@ -53,6 +49,15 @@ export async function generarFacturaPDF(
     impuesto: formatearNumero(factura.impuesto ?? 0),
     total: formatearNumero(factura.total ?? 0),
   };
+
+    if (detalles.length === 0) {
+      datosPDF.total = new Decimal(0).toFixed(2);
+      datosPDF.subtotal = new Decimal(0).toFixed(2);
+      datosPDF.impuesto = new Decimal(0).toFixed(2);
+      datosPDF.descuento = new Decimal(0).toFixed(2);
+    
+    //throw new Error("La factura no tiene detalles registrados");
+  }
 
   const plantilla =
     formato === "carta"
