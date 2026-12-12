@@ -299,37 +299,49 @@
         <h3 class="titulo-seccion">Información del cliente</h3>
 
         <table class="cliente-grid">
-            <tr>
-                <td>
-                    <span class="etiqueta">Nombre completo</span>
-                    <span class="valor">{{cliente.nombre}}</span>
-                </td>
+    <tbody>
+        <tr>
+            <th scope="row">
+                <span class="etiqueta">Nombre completo</span>
+            </th>
+            <td>
+                <span class="valor">{{cliente.nombre}}</span>
+            </td>
 
-                <td>
-                    <span class="etiqueta">Identificación</span>
-                    <span class="valor">{{cliente.identificacion}}</span>
-                </td>
-            </tr>
+            <th scope="row">
+                <span class="etiqueta">Identificación</span>
+            </th>
+            <td>
+                <span class="valor">{{cliente.identificacion}}</span>
+            </td>
+        </tr>
 
-            <tr>
-                <td>
-                    <span class="etiqueta">Teléfono</span>
-                    <span class="valor">{{cliente.telefono}}</span>
-                </td>
+        <tr>
+            <th scope="row">
+                <span class="etiqueta">Teléfono</span>
+            </th>
+            <td>
+                <span class="valor">{{cliente.telefono}}</span>
+            </td>
 
-                <td>
-                    <span class="etiqueta">Correo electrónico</span>
-                    <span class="valor">{{cliente.correo}}</span>
-                </td>
-            </tr>
+            <th scope="row">
+                <span class="etiqueta">Correo electrónico</span>
+            </th>
+            <td>
+                <span class="valor">{{cliente.correo}}</span>
+            </td>
+        </tr>
 
-            <tr>
-                <td colspan="2">
-                    <span class="etiqueta">Dirección</span>
-                    <span class="valor">{{cliente.direccion}}</span>
-                </td>
-            </tr>
-        </table>
+        <tr>
+            <th scope="row">
+                <span class="etiqueta">Dirección</span>
+            </th>
+            <td colspan="3">
+                <span class="valor">{{cliente.direccion}}</span>
+            </td>
+        </tr>
+    </tbody>
+</table>
 
     </section>
 
