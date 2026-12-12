@@ -22,6 +22,7 @@ describe("Pruebas del servicio obtenerCategoria", () => {
     ];
 
     const consulta = {
+      where: jest.fn().mockReturnThis(),
       select: jest.fn().mockResolvedValue(categorias)
     };
 
@@ -42,6 +43,7 @@ describe("Pruebas del servicio obtenerCategoria", () => {
 
     const consulta = {
       where: jest.fn().mockReturnThis(),
+      andWhere: jest.fn().mockReturnThis(),
       first: jest.fn().mockResolvedValue(categoria)
     };
 
@@ -57,6 +59,7 @@ describe("Pruebas del servicio obtenerCategoria", () => {
   test("Debe devolver null cuando la categoría no existe", async () => {
     const consulta = {
       where: jest.fn().mockReturnThis(),
+      andWhere: jest.fn().mockReturnThis(),
       first: jest.fn().mockResolvedValue(undefined)
     };
 
