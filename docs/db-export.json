@@ -1,0 +1,423 @@
+{
+  "generado_at": "2026-12-12T19:48:42.824Z",
+  "motor": "mysql",
+  "tablas": [
+    {
+      "nombre": "categorias",
+      "filas": 9,
+      "columnas": [
+        {
+          "nombre": "id_categoria",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "nombre",
+          "tipo": "varchar(100)",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "descripcion",
+          "tipo": "varchar(255)",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "activo",
+          "tipo": "tinyint(1)",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "fecha_creacion",
+          "tipo": "timestamp",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "es_demo",
+          "tipo": "tinyint(1)",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "nombre"
+      ],
+      "relaciones": [],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "clientes",
+      "filas": 19,
+      "columnas": [
+        {
+          "nombre": "id_cliente",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "nombre",
+          "tipo": "varchar(150)",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "identificacion",
+          "tipo": "varchar(30)",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "telefono",
+          "tipo": "varchar(20)",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "correo",
+          "tipo": "varchar(150)",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "direccion",
+          "tipo": "varchar(255)",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "activo",
+          "tipo": "tinyint(1)",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "fecha_creacion",
+          "tipo": "timestamp",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "es_demo",
+          "tipo": "tinyint(1)",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "identificacion"
+      ],
+      "relaciones": [],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "detalle_venta",
+      "filas": 569,
+      "columnas": [
+        {
+          "nombre": "id_detalle",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "id_venta",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "id_producto",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "nombre_producto",
+          "tipo": "varchar(150)",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "cantidad",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "precio_unitario",
+          "tipo": "decimal(12,2)",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "costo_unitario",
+          "tipo": "decimal(12,2)",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "descuento",
+          "tipo": "decimal(12,2)",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "subtotal",
+          "tipo": "decimal(12,2)",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "fk_detalle_productos",
+        "fk_detalle_ventas"
+      ],
+      "relaciones": [
+        {
+          "columna": "id_producto",
+          "referencia": "productos.id_producto"
+        },
+        {
+          "columna": "id_venta",
+          "referencia": "ventas.id_venta"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "productos",
+      "filas": 34,
+      "columnas": [
+        {
+          "nombre": "id_producto",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "codigo",
+          "tipo": "varchar(50)",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "id_categoria",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "nombre",
+          "tipo": "varchar(150)",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "descripcion",
+          "tipo": "text",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "precio",
+          "tipo": "decimal(12,2)",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "costo",
+          "tipo": "decimal(12,2)",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "existencia",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "fecha_creacion",
+          "tipo": "timestamp",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "es_demo",
+          "tipo": "tinyint(1)",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "codigo",
+        "fk_productos_categorias"
+      ],
+      "relaciones": [
+        {
+          "columna": "id_categoria",
+          "referencia": "categorias.id_categoria"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "usuarios",
+      "filas": 4,
+      "columnas": [
+        {
+          "nombre": "id_usuario",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "nombre",
+          "tipo": "varchar(100)",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "correo",
+          "tipo": "varchar(150)",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "contrasena",
+          "tipo": "varchar(255)",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "rol",
+          "tipo": "enum('administrador','vendedor','demo')",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "activo",
+          "tipo": "tinyint(1)",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "fecha_creacion",
+          "tipo": "timestamp",
+          "pk": false,
+          "nulo": true
+        }
+      ],
+      "indices": [
+        "correo"
+      ],
+      "relaciones": [],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "ventas",
+      "filas": 198,
+      "columnas": [
+        {
+          "nombre": "id_venta",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "numero_factura",
+          "tipo": "varchar(50)",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "id_cliente",
+          "tipo": "int",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "cliente_json",
+          "tipo": "json",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "id_usuario",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "fecha",
+          "tipo": "datetime",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "subtotal",
+          "tipo": "decimal(12,2)",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "descuento",
+          "tipo": "decimal(12,2)",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "impuesto",
+          "tipo": "decimal(12,2)",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "total",
+          "tipo": "decimal(12,2)",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "metodo_pago",
+          "tipo": "varchar(30)",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "estado",
+          "tipo": "enum('completada','anulada')",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "es_demo",
+          "tipo": "tinyint(1)",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "fk_ventas_clientes",
+        "fk_ventas_usuarios",
+        "numero_factura"
+      ],
+      "relaciones": [
+        {
+          "columna": "id_cliente",
+          "referencia": "clientes.id_cliente"
+        },
+        {
+          "columna": "id_usuario",
+          "referencia": "usuarios.id_usuario"
+        }
+      ],
+      "politicas_rls": []
+    }
+  ]
+}
